@@ -32,7 +32,7 @@
   }));
 
   document.body.insertAdjacentHTML('afterbegin', `<header class="course-bar">
-    <button type="button" class="sessions-toggle" aria-controls="session-menu" aria-haspopup="dialog">Пары</button>
+    <button type="button" class="sessions-toggle" aria-controls="session-menu" aria-haspopup="dialog">Оглавление</button>
     <div class="course-state"><b>СПбГУ · AI-driven development</b><span> · ${currentSession.title}</span><span class="section-name" hidden></span></div>
   </header>`);
   document.body.insertAdjacentHTML('beforeend', `<dialog class="session-menu" id="session-menu" aria-labelledby="session-menu-title">
