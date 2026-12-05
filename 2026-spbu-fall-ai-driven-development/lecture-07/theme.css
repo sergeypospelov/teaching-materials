@@ -17,8 +17,8 @@ th { background: var(--soft) }
 main h1 { font-size: clamp(1.75rem,4vw,2.55rem); font-weight: 650; line-height: 1.14; letter-spacing: normal; text-wrap: wrap; color: var(--ink); margin: .35em 0 .7em }
 main h2 { font-size: clamp(1.5rem,3vw,1.9rem); line-height: 1.15; letter-spacing: normal }
 .course-page main header p { color: #48616b }
-main .def { font-size: 1rem }
-main section :is(small,figcaption,.ref) { font-size: .8333rem }
+main :is(.def, table, .review-list, pre, pre code, .note, .cover, aside:not([hidden]), .review-toggle p) { font-size: 1rem }
+main section :is(small,figcaption,.ref) { font-size: 15px }
 main section :is(.split,.three,.steps) b { font-size: 1.2rem }
 main section .steps span { font-size: 1rem }
 .course-page .status { color: var(--muted) }
@@ -43,7 +43,9 @@ main section .steps span { font-size: 1rem }
 .deck-tools button:disabled {opacity:.45;cursor:default}
 .deck-tools #counter {margin-right:auto; font-variant-numeric:tabular-nums}
 .slide-track { position:sticky; top:0; z-index:3; appearance:none; display:block; width:100%; height:24px; margin:0; padding:0; border:0; cursor:pointer; background:linear-gradient(to right,var(--teal) var(--played),var(--line) var(--played)) center / 100% 5px no-repeat var(--paper) }
-.slide-track::-webkit-slider-thumb {appearance:none;opacity:0}
-.slide-track::-moz-range-thumb {opacity:0}
+.slide-track::-webkit-slider-runnable-track {height:24px}
+.slide-track::-webkit-slider-thumb {appearance:none;width:12px;height:24px;opacity:0}
+.slide-track::-moz-range-track {height:24px}
+.slide-track::-moz-range-thumb {width:12px;height:24px;opacity:0}
 @media print { .deck {display:block} .course-bar,.deck-controls,.slide-track,.deck aside {display:none!important} .deck main>section[hidden] {display:block!important;break-before:page} }
 
