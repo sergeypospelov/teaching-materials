@@ -1,7 +1,7 @@
 :root {
   color-scheme: light;
   --ink: #172e43; --blue: #17544f; --teal: #086257; --muted: #496168; --line: #becdcb; --paper: #f8faf8; --soft: #e7f2eb;
-  font: 18px/1.5 system-ui,sans-serif;
+  font: 17px/1.5 system-ui,sans-serif;
   color: var(--ink); background: var(--paper);
 }
 * { box-sizing: border-box }
@@ -14,8 +14,8 @@ footer .menu-link { color: var(--blue); background: var(--soft); border: 1px sol
 footer .menu-link:hover { text-decoration: underline }
 th { background: var(--soft) }
 .course-page main, main:has(> section:first-child:not([hidden]) h1) { width: min(100%,calc(48rem + 12vw)); margin: 0 auto; padding: clamp(2rem,7vw,5rem) 6vw }
-main h1 { font-size: clamp(2rem,6vw,3.8rem); line-height: 1.08; letter-spacing: normal; text-wrap: wrap; color: var(--ink); margin: .35em 0 .7em }
-main h2 { font-size: clamp(1.6rem,3vw,2rem); line-height: 1.15; letter-spacing: normal }
+main h1 { font-size: clamp(1.75rem,4vw,2.55rem); font-weight: 650; line-height: 1.14; letter-spacing: normal; text-wrap: wrap; color: var(--ink); margin: .35em 0 .7em }
+main h2 { font-size: clamp(1.5rem,3vw,1.9rem); line-height: 1.15; letter-spacing: normal }
 .course-page main header p { color: #48616b }
 main .def { font-size: 1rem }
 main section :is(small,figcaption,.ref) { font-size: .8333rem }
@@ -32,3 +32,17 @@ main section .steps span { font-size: 1rem }
 @media (max-width:700px) {
   .course-bar { flex-wrap: wrap; gap: .4em .8em; padding: .4rem 5vw }
 }
+.deck { min-height:100vh; display:grid; grid-template-rows:auto 1fr auto }
+.deck main { align-self:start; margin-inline:auto; width:min(1240px,100%); padding:1.6vh 5vw 3vh }
+.deck .status {color:var(--muted)}
+.deck aside a {color:inherit}
+.deck-controls { position:sticky; bottom:0; z-index:2; display:block; padding:0; border:0; background:var(--paper); font-size:15px }
+.deck-tools { display:flex; align-items:center; flex-wrap:wrap; gap:.6em; padding:.1rem 4vw .45rem }
+.deck-tools button { font:inherit; border:1px solid var(--line); background:var(--paper); color:var(--blue); border-radius:5px; padding:.35em .65em; cursor:pointer }
+.deck-tools button:disabled {opacity:.45;cursor:default}
+.deck-tools #counter {margin-right:auto; font-variant-numeric:tabular-nums}
+.slide-track { appearance:none; display:block; width:100%; height:24px; margin:0; padding:0; border:0; cursor:pointer; background:linear-gradient(to right,var(--teal) var(--played),var(--line) var(--played)) center / 100% 5px no-repeat }
+.slide-track::-webkit-slider-thumb {appearance:none;width:12px;height:12px;border:2px solid var(--paper);border-radius:50%;background:var(--teal)}
+.slide-track::-moz-range-thumb {width:9px;height:9px;border:2px solid var(--paper);border-radius:50%;background:var(--teal)}
+@media print { .deck {display:block} .course-bar,.deck-controls,.deck aside {display:none!important} .deck main>section[hidden] {display:block!important;break-before:page} }
+
