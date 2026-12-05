@@ -1,3 +1,59 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Пара 3 · Индивидуальная работа над Buddy</title><link rel="stylesheet" href="theme.css"><script defer src="deck.js"></script></head>
-<body class="deck" data-session="Пара 3"><main><section><h1>Индивидуальная работа над Buddy</h1><p>Пара 3 · Практика</p><p class="status">Материалы готовятся.</p></section></main></body></html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пара 3 · Индивидуальная работа над Buddy</title>
+<link rel="stylesheet" href="theme.css"><script defer src="deck.js"></script><script defer src="buddy-tasks.js"></script>
+<style>
+.practice { min-width: 0; overflow-wrap: anywhere }
+.practice h2 { margin: .4em 0 .6em }
+.practice :is(p,ul,ol) { max-width: 76ch }
+.practice a { color: var(--blue); text-underline-offset: .15em }
+.practice ol,.practice ul { padding-inline-start: 1.45em }
+.practice :not(.agenda) > li + li { margin-top: .35em }
+.practice .agenda { --agenda-columns: 4; max-width: none; padding: 0 }
+.practice .columns { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .6em 1.8em; margin: 1em 0 }
+.practice .columns > div { border-top: 2px solid var(--line); padding-top: .6em }
+.practice .columns h3 { margin: 0 0 .35em; color: var(--blue); font-size: 1.2rem }
+.practice .columns p { margin: .25em 0 }
+.practice .sample { background: var(--soft); padding: .65em 1em; margin: .8em 0 }
+.practice pre { white-space: pre-wrap; overflow-wrap: anywhere }
+.practice :is(details,aside) { margin-top: 1em; border-top: 1px solid var(--line); padding-top: .5em }
+.practice summary { cursor: pointer; color: var(--blue); font-weight: 650 }
+.practice select { display:block; width:min(100%, 42rem); margin:.3em 0 .7em; padding:.25em .4em; font:inherit; color:var(--ink); background:var(--paper); border:1px solid var(--line) }
+.practice #task-meta { color: var(--muted); margin: .4em 0 }
+.practice #task-criteria { margin: .45em 0 }
+.practice #dependency-diagram:not([hidden]) { max-height: 52vh; overflow: auto; border: 1px solid var(--line); background: var(--paper) }
+.practice #dependency-diagram iframe { display: block; width: 100%; border: 0 }
+@media (max-width: 700px) {
+  .practice .columns { grid-template-columns: 1fr }
+  .practice #dependency-diagram iframe { min-width: 56rem }
+}
+</style></head>
+<body class="deck" data-session="Пара 3"><main class="practice">
+<section><h1>Индивидуальная работа над Buddy</h1><p>Пара 3 · Практика</p><p>Запустите исходное приложение и начните разработку одной функции по спецификации. Работу завершите дома.</p><aside>Buddy — настольное приложение для разговорной практики английского: пользователь говорит, Buddy отвечает текстом. На этой паре каждый работает в своём форке.</aside></section>
+
+<section><h2>План третьей пары</h2><ol class="agenda"><li><a href="#3"><span class="num">1</span><b>Подготовить инструменты</b><small>Получить ответ модели в Veai CLI</small></a></li><li><a href="#4"><span class="num">2</span><b>Запустить Buddy</b><small>Собрать форк, подключить Groq и проверить диалог</small></a></li><li><a href="#7"><span class="num">3</span><b>Выбрать задачу</b><small>Прочитать критерии приёмки и учесть зависимости</small></a></li><li><a href="#9"><span class="num">4</span><b>Начать разработку</b><small>Согласовать спецификацию до реализации</small></a></li></ol><aside>Первые два результата обязательны для осмысленной диагностики: без них трудно отличить дефект своей доработки от проблемы окружения.</aside></section>
+
+<section><h2>Veai CLI: модель должна ответить</h2><ol><li>Установите <a href="https://veai.ru/cli">Veai CLI</a> и зарегистрируйтесь.</li><li>Выберите модель, доступную в пробном режиме. Если пробная квота закончилась, используйте бесплатную модель.</li><li>Отправьте короткий запрос: «Ответь одной строкой: CLI работает».</li></ol><p class="sample"><b>Результат:</b> в терминале появился ответ модели, а не сообщение об ошибке входа или квоты.</p><aside>Если ответ не пришёл, сначала выясните, на каком этапе возникла ошибка: установка, вход или выбор модели. Ключ Groq понадобится приложению Buddy, а не для этого шага.</aside></section>
+
+<section><h2>Сделайте свой форк Buddy</h2><ol><li>Откройте <a href="https://github.com/sergeypospelov/buddy">sergeypospelov/buddy</a> и нажмите <b>Fork</b>.</li><li>Клонируйте <b>свой форк</b>. Перед правками проверьте, что <code>git remote -v</code> показывает ваш репозиторий как <code>origin</code>.</li><li>Создайте ветку для домашней работы: <code>git switch -c homework</code>.</li></ol><p>В форке уже есть сервер на Go, приложение на Electron и каталог <a href="https://github.com/sergeypospelov/buddy/blob/main/tasks.md">tasks.md</a>.</p><aside>Студент отправляет изменения в собственный форк. Финальный pull request создаётся из ветки форка в исходный репозиторий.</aside></section>
+
+<section><h2>Соберите исходную версию</h2><p>Для запуска по <a href="https://github.com/sergeypospelov/buddy#запуск-на-macos-и-linux">README Buddy</a> нужны Node.js 22.x, Go 1.25.x, <code>ffmpeg</code> и микрофон.</p><ol><li>Создайте ключ в <a href="https://console.groq.com/keys">Groq Console</a>.</li><li>Из корня проекта выполните <code>cp -n .env.example .env</code>. Заполните <code>GROQ_API_KEY</code> в локальном <code>.env</code>.</li><li>Установите зависимости: <code>npm ci --prefix desktop</code>.</li><li>Запустите приложение: <code>npm start</code>.</li></ol><p class="sample">Не добавляйте ключ в Git и не показывайте его в PR, чате или демонстрационной записи.</p><aside>Для Linux с окном Electron нужна графическая сессия и системные библиотеки из README. Разрешение на микрофон выдаётся отдельно в настройках ОС.</aside></section>
+
+<section><h2>Убедитесь, что MVP работает до правок</h2><ol><li>Откройте Buddy и разрешите доступ к микрофону.</li><li>Зажмите пробел или кнопку записи, произнесите английскую фразу и отпустите.</li><li>Дождитесь распознанного текста вашей фразы и текстового ответа Buddy.</li></ol><details><summary>Что сообщить, если диалог не работает?</summary><p>Назовите последний успешный шаг: открылось окно, началась запись, появился транскрипт. Приложите сообщение об ошибке без секретов.</p></details><aside>Проверяем текущий MVP: разбор после беседы и остальные задачи каталога здесь не ожидаются.</aside></section>
+
+<section><h2>Как читать каталог задач</h2><p><b>Звёзды</b> обозначают сложность. Стрелка <code>A → B</code> означает, что для задачи A нужна работающая B. Например, для №16 нужны и №13, и №11.</p><p id="dependency-status" role="status">Загрузка диаграммы из <code>tasks.md</code>…</p><div id="dependency-diagram" role="region" aria-label="Схема зависимостей задач" tabindex="0" hidden></div><p><a href="https://github.com/sergeypospelov/buddy/blob/main/tasks.md#зависимости-задач">Открыть схему на GitHub</a> <small id="dependency-scroll-hint" hidden>· Схему можно прокручивать внутри рамки.</small></p><aside>Для первой итерации предложите выбрать задачу без зависимостей, например №2 или №3. Оценивать нужно всю цепочку, а не только число звёзд у последней задачи.</aside></section>
+
+<section><h2>Каталог задач Buddy</h2><p id="task-status" role="status">Загрузка <code>tasks.md</code> из репозитория Buddy…</p>
+<div id="task-catalog" hidden><label for="task-select"><b>Выберите задачу</b></label><select id="task-select"></select><p id="task-meta" role="status"></p><ul id="task-criteria" aria-label="Критерии приёмки выбранной задачи"></ul></div>
+<p><a href="https://github.com/sergeypospelov/buddy/blob/main/tasks.md">Полный файл задач на GitHub</a></p><aside>Список читается из ветки main при открытии презентации. Пройдите по нескольким задачам: №2 для простой доработки, №7 для сложного сценария, №16 для цепочки зависимостей. Критерии нужно читать до выбора, а не после реализации.</aside></section>
+
+<section><h2>Что перенести из задачи в спецификацию?</h2><p>Возьмём №2: у пользователя должна быть возможность скопировать любую реплику. В спецификации запишем наблюдаемый результат, а не название кнопки или библиотеки.</p><div class="sample"><p><b>Требование.</b> Пользователь может скопировать текст своего транскрипта или ответа Buddy.</p><p><b>Given:</b> в диалоге есть транскрипт пользователя и ответ Buddy.<br><b>When:</b> пользователь копирует ответ Buddy.<br><b>Then:</b> при вставке появляется только текст выбранного ответа — без имени автора и соседних реплик.</p></div><aside>Добавьте отдельный сценарий для транскрипта пользователя: реализация, в которой копируются только ответы Buddy, не выполняет всю задачу.</aside></section>
+
+<section><h2>Поручите агенту первую итерацию</h2><ol><li>Попросите агента прочитать выбранную задачу и существующие документы в <code>openspec/</code>.</li><li>Поручите предложить требования и сценарии. Уточните неоднозначности и сохраните согласованную спецификацию в репозитории.</li><li>Попросите план реализации. Убедитесь, что каждый пункт нужен выбранной функции.</li><li>Только после этого переходите к коду. Если применяете TDD, начните с падающего теста по сценарию.</li></ol><aside>Не нужно реализовывать весь список за один запрос. Ваша первая цель — одна небольшая доработка, у которой согласовано ожидаемое поведение. SDD и SDD + TDD допустимы оба.</aside></section>
+
+<section><h2>К концу пары</h2><ul><li>Veai CLI отвечает, исходный Buddy запускается и обрабатывает голосовую реплику.</li><li>Задача выбрана; известны её критерии приёмки и зависимости.</li><li>В ветке есть черновик спецификации и план. Если спецификация согласована, начата реализация первого сценария.</li></ul><p class="sample">Дома завершите функции, подготовьте демонстрацию и отправьте один pull request.</p><aside>Если запуск занял всю пару, зафиксируйте место, где остановились. Не компенсируйте потерянное время пропуском спецификации.</aside></section>
+
+<section><h2>Что должно быть видно на демо</h2><ol><li>Покажите приложение в работе, а не только изменения кода: начните с базового голосового диалога.</li><li>Затем покажите по очереди все функции, которые заявите в PR. Для каждой доведите действие до результата, описанного в спецификации.</li><li>Приложите запись в описание PR. Видео отдельных E2E-сценариев помогают при ревью, но не заменяют обзорное демо, если не показывают его целиком.</li></ol><aside>В README Buddy описана запись E2E через Playwright. Такую запись можно использовать как единственное демо, если она охватывает основные возможности и все заявленные доработки. На видео не должно быть API-ключей.</aside></section>
+
+<section><h2>Домашняя работа: сдача до 19 декабря 2026 года</h2><p>Откройте <b>один pull request</b> из своего форка в <a href="https://github.com/sergeypospelov/buddy">sergeypospelov/buddy</a>. Приложите:</p><ul><li><b>Список выполненных задач</b> из <code>tasks.md</code>: номер или название, число звёзд и ссылку на спецификацию каждой функции.</li><li><b>Спецификацию на каждую заявленную функцию</b> в изменениях PR. Без спецификации функция не принимается и звёзды за неё не начисляются.</li><li><b>Как минимум одно видео</b> в описании PR: вложение или доступная ссылка. Покажите основные возможности приложения и все заявленные доработки. Автоматическая E2E-запись подходит, если охватывает всё демо.</li></ul><p class="sample"><b>Оценка:</b> сумма звёзд за принятые задачи ÷ 20 × 10, но не больше 10 баллов. Например, 12 звёзд — 6 баллов, 20 и больше — 10 баллов.</p><aside>Проверяем функции по их спецификациям и критериям из каталога.</aside></section>
+</main></body></html>
