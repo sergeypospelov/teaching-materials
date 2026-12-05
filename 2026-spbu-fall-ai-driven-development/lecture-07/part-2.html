@@ -1,3 +1,385 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Пара 2 · Разработка с OpenSpec</title><link rel="stylesheet" href="theme.css"><script defer src="deck.js"></script></head>
-<body class="deck" data-session="Пара 2"><main><section><h1>Разработка с OpenSpec</h1><p>Пара 2 · Лайвкодинг</p><p class="status">Материалы готовятся.</p></section></main></body></html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пара 2 · Разработка с OpenSpec</title><link rel="stylesheet" href="theme.css"><script defer src="deck.js"></script>
+<style>
+.openspec { min-width:0; overflow-wrap:anywhere }
+.openspec h2 { margin:.4em 0 .6em }
+.openspec p { max-width:76ch; margin:.65em 0 }
+.openspec a { color:var(--blue); text-underline-offset:.15em }
+.openspec pre { margin:.7em 0; padding:.7em 1em; background:var(--soft); color:var(--ink); white-space:pre-wrap; line-height:1.4 }
+.openspec code { font-family:ui-monospace,monospace }
+.openspec .ref,.openspec figcaption { color:var(--muted) }
+.openspec figure { margin:.8em 0 }
+.openspec li + li { margin-top:.28em }
+.openspec .agenda li { margin:0 }
+.openspec details,.openspec aside { margin-top:.75em; padding-top:.45em; border-top:1px solid var(--line) }
+.openspec details p { margin:.4em 0 }
+.openspec summary { cursor:pointer; color:var(--blue); font-weight:650 }
+.openspec table { width:100%; border-collapse:collapse }
+.openspec th,.openspec td { padding:.36em .55em; border-bottom:1px solid var(--line); vertical-align:top; text-align:left }
+.openspec tbody th { background:transparent }
+.openspec .cols,.openspec .flow { display:grid; gap:.7em 1.2em; margin:.9em 0 }
+.openspec .cols { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.openspec .cols > div,.openspec .flow li { border-top:2px solid var(--teal); padding-top:.45em }
+.openspec .cols p,.openspec .flow p { margin:.35em 0 }
+.openspec .flow { grid-template-columns:repeat(5,minmax(0,1fr)); list-style:none; padding:0; counter-reset:phase }
+.openspec .flow li { margin:0; counter-increment:phase }
+.openspec .flow li::before { display:block; content:counter(phase,decimal-leading-zero); color:var(--teal); font-size:15px }
+.openspec .flow p { font-size:15px }
+.openspec .artifact-graph { display:block; width:100%; max-height:260px }
+.openspec .artifact-graph text { font:20px system-ui,sans-serif; fill:var(--ink); text-anchor:middle; dominant-baseline:middle }
+.openspec .artifact-graph rect { fill:var(--soft); stroke:var(--line) }
+.openspec .artifact-graph path { stroke:var(--teal); fill:none; stroke-width:2 }
+.openspec .decision-log { list-style:none; padding:0; margin:.9em 0 }
+.openspec .decision-log li { display:grid; grid-template-columns:minmax(0,2fr) auto minmax(0,3fr); gap:1em; align-items:center; padding:.65em 0; border-top:1px solid var(--line); margin:0 }
+.openspec .decision-log blockquote { margin:0; padding:.45em .7em; background:var(--soft) }
+.openspec .decision-log .arrow { color:var(--teal); font-weight:650 }
+.openspec .decision-log p { margin:0 }
+.openspec .callout { padding:.6em .85em; background:var(--soft) }
+.openspec .callout p { margin:.3em 0 }
+.repo-control { margin:.6em 0 .8em }
+.repo-control input { display:block; width:calc(83.333% + 20px); margin:.35em auto; height:28px; appearance:none; cursor:ew-resize; background:linear-gradient(to right,var(--teal) var(--position,0%),var(--line) 0) center / 100% 4px no-repeat }
+.repo-control input::-webkit-slider-thumb { appearance:none; width:20px; height:20px; border-radius:50%; background:var(--teal); border:3px solid var(--paper); box-shadow:0 0 0 1px var(--teal) }
+.repo-control input::-moz-range-thumb { box-sizing:border-box; width:20px; height:20px; border-radius:50%; background:var(--teal); border:3px solid var(--paper); box-shadow:0 0 0 1px var(--teal) }
+.repo-stages { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); list-style:none; padding:0; margin:0; text-align:center; color:var(--muted); font-size:15px }
+.openspec .repo-stages li { margin:0 }
+.repo-stages [aria-current] { color:var(--teal); font-weight:700; text-decoration:underline; text-underline-offset:.25em }
+.repo-view { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:1rem; align-items:start }
+.repo-tree { border:1px solid var(--line); padding:.55rem .75rem; border-radius:6px; line-height:1.25 }
+.repo-tree ul { list-style:none; padding-inline-start:.65rem; margin:0; border-inline-start:1px solid var(--line) }
+.openspec .repo-tree li { margin:0 }
+.repo-row { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:0 .5rem; padding:.12rem .3rem; border-radius:4px }
+.repo-row small { color:var(--muted) }
+.repo-row[data-highlight] { background:var(--soft) }
+.repo-row[data-highlight] small { color:var(--teal); font-weight:650 }
+.repo-row[data-absent] { color:var(--muted) }
+.repo-notes { border:1px solid var(--line); border-radius:6px; background:#fff }
+.repo-chat-heading { display:flex; flex-wrap:wrap; gap:0 .65rem; justify-content:space-between; align-items:baseline; padding:.45rem .65rem; border-bottom:1px solid var(--line) }
+.repo-chat-heading small { color:var(--muted) }
+.repo-notes .repo-chat-log { display:grid; gap:.35rem; padding:0 .65rem .6rem; margin:0; list-style:none; font-size:16px; line-height:1.35 }
+.openspec .repo-history { margin:.4rem .65rem .45rem; font-size:15px; color:var(--muted) }
+.repo-notes .repo-chat-log li { display:grid; grid-template-columns:1.1rem minmax(0,1fr); align-items:start; gap:.45rem; padding:.32rem .5rem; margin:0; border-radius:5px; background:var(--row-bg); color:var(--ink) }
+.repo-chat-log [data-role="owner"] { --row-bg:#e9effa; --role-ink:#254a78 }
+.repo-chat-log [data-role="agent"] { --row-bg:#e7f3ee; --role-ink:#15594b }
+.repo-chat-log [data-role="skill"] { --row-bg:#f0ebf8; --role-ink:#594278 }
+.repo-chat-log [data-role="tool"] { --row-bg:#f1f3f5; --role-ink:#425466 }
+.repo-chat-log [data-role="result"] { --row-bg:#f5f1e5; --role-ink:#694d17 }
+.repo-chat-icon { width:1rem; height:1rem; margin-top:.1rem; fill:none; stroke:var(--role-ink); stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round }
+.repo-chat-role { font-size:15px; font-weight:650; color:var(--role-ink) }
+.repo-chat-role::after { content:': '; white-space:pre }
+.openspec .repo-next { margin:0; padding:.4rem .65rem; border-top:1px solid var(--line); font-size:16px }
+.openspec .skill-comparison { table-layout:fixed }
+.openspec .skill-comparison thead th:first-child { width:24% }
+.openspec .skill-comparison :is(th,td) { padding:.5em .65em }
+.openspec .skill-comparison td.comparison-plus { background:#e7f3ee; color:#15594b }
+.openspec .skill-comparison td.comparison-minus { background:#f9edec; color:#842f32 }
+.openspec .skill-comparison tbody td + td { border-inline-start:1px solid var(--paper) }
+@media(max-width:700px) { .repo-view { grid-template-columns:1fr } .repo-stages { font-size:13px } }
+@media(max-width:700px) {
+  .openspec .cols,.openspec .flow { grid-template-columns:1fr }
+  .openspec pre,.openspec td code { overflow-wrap:anywhere }
+  .openspec .skill-comparison :is(th,td) { padding:.35em .4em }
+  .openspec .decision-log li { grid-template-columns:1fr; gap:.35em }
+  .openspec .decision-log .arrow { transform:rotate(90deg); justify-self:start }
+}
+</style></head>
+<body class="deck" data-session="Пара 2"><main class="openspec">
+<section><h1>Разработка с OpenSpec</h1><p>Пара 2 · Лайвкодинг</p><p>Как согласовать изменение с агентом, реализовать его и принять результат?</p><aside>К концу пары студент сможет найти документы изменения, объяснить, когда начинать реализацию, и обосновать готовность функции по согласованному сценарию и результату теста.</aside></section>
+
+<section><h2>План второй пары</h2><ol class="agenda">
+<li><a href="#3"><span class="num">1</span><b>OpenSpec</b><small>Этапы, файлы и скиллы</small></a></li>
+<li><a href="#17"><span class="num">2</span><b>Приложение Buddy</b><small>Назначение, репозиторий и устройство</small></a></li>
+<li><a href="#21"><span class="num">3</span><b>Лайв-демо</b><small>Выбираем и реализуем одну функцию</small></a></li>
+<li><a href="#23"><span class="num">4</span><b>Impeccable</b><small>Если останется время: работа с интерфейсом</small></a></li>
+<li><a href="#24"><span class="num">5</span><b>Workflow в Veai CLI</b><small>Если останется время: как закрепить порядок работы</small></a></li></ol><aside>До живого показа две части: сначала изучаем OpenSpec, затем знакомимся с приложением и разбираем решения из чата его разработки. После основных выводов — два дополнительных блока, которые не нужны для начала практики.</aside></section>
+
+<section><h2>Что даёт OpenSpec?</h2><p>В новом чате агенту нужно восстановить не всю переписку, а <b>согласованное поведение и план</b>. OpenSpec помогает сохранить оба рядом с кодом.</p><div class="cols"><div><b>CLI задаёт структуру</b><p>Управляет изменениями, показывает состояние артефактов, выдаёт инструкции по схеме и валидирует документы.</p></div><div><b>Скиллы направляют агента</b><p>Подсказывают, какие файлы прочитать или подготовить и когда остановиться для решения владельца.</p></div></div><p class="ref"><a href="https://openspec.dev/docs/quickstart">OpenSpec · Quickstart</a></p><aside>OpenSpec — инструмент для организации работы по спецификации, а не синоним SDD и не генератор, который сам гарантирует корректный код. CLI может валидировать формат документа, но не решает, что действительно нужно пользователю.</aside></section>
+
+<section><h2>От идеи до архива: где решает владелец?</h2><ol class="flow">
+<li><b>Explore</b><p>Свободный диалог: брейншторм или интервью, в котором владелец и агент набрасывают требования к функции.</p></li><li><b>Propose</b><p>Агент готовит черновики, не меняя код.</p></li><li><b>Review</b><p>Владелец согласует сначала поведение, затем план.</p></li><li><b>Apply</b><p>Агент реализует задачи и запускает тесты. Владелец ревьюит код и принимает результат.</p></li><li><b>Archive</b><p>Агент перемещает папку в архив. Если дельта не перенесена, предлагает сначала выполнить Sync.</p></li>
+</ol><p class="callout">Не согласованы требования или план? Уточните документы и только затем переходите к <code>apply</code>.</p><aside>Пять шагов — маршрут Quickstart, а не пять одноимённых команд. Review выполняет владелец, отдельной команды Review нет. Explore можно пропустить, если задача уже ясна. В Explore агент задаёт вопросы, предлагает варианты и помогает увидеть пробелы. Получается черновик требований, а не утверждённая спецификация. По умолчанию скилл ничего не записывает и не меняет код. Если реализация выявила новое решение, возвращаемся к артефактам, а не молча меняем ожидаемое поведение.</aside></section>
+
+<section><h2>Как подключить OpenSpec к Veai CLI</h2><p>Для нового проекта установите OpenSpec и выполните <code>init</code> из корня репозитория. Пример для Node.js ≥22.20:</p><pre><code>npm install -g @fission-ai/openspec@2.3.0
+openspec --version
+openspec init --scope project --tools veai</code></pre><p>В Veai CLI откройте <code>/skills</code>: должны быть доступны <code>/openspec</code> и установленные скиллы OpenSpec. <b>В Buddy структура и скиллы уже в репозитории.</b></p><p class="ref"><a href="https://openspec.dev/docs/installation">Установка</a> · <a href="https://openspec.dev/docs/setup">Настройка проекта</a> · <a href="https://openspec.dev/docs/supported-tools">Поддерживаемые инструменты</a></p><aside>В OpenSpec 2.x по умолчанию скиллы для нового проекта ставятся на машину; флаг --scope project явно просит положить их в проект. Veai читает .agents/skills. Не запускайте init повторно в Buddy ради демонстрации: это уже настроенный проект.</aside></section>
+
+<section id="repo-states"><h2>Как меняются репозиторий и чат в OpenSpec?</h2>
+<div class="repo-control">
+<label for="repo-stage"><b>Передвиньте ползунок по этапам изменения</b></label>
+<input id="repo-stage" type="range" min="0" max="5" step="1" value="0">
+<ol class="repo-stages" aria-label="Учебный маршрут OpenSpec"><li>Explore</li><li>Propose</li><li>Review</li><li>Apply</li><li>Sync</li><li>Archive</li></ol>
+</div>
+<div class="repo-view">
+<div class="repo-tree" aria-label="Дерево репозитория Buddy"><b>Репозиторий Buddy</b>
+<ul><li><code>openspec/</code><ul>
+<li><div class="repo-row"><code>config.yaml</code><small>Без изменений</small></div></li>
+<li><div class="repo-row" data-file="spec"><code>specs/spoken-dialogue/spec.md</code><small></small></div></li>
+<li><code>changes/</code><ul data-branch="active">
+<li data-branch="empty"><div class="repo-row" data-absent><small>Нет активного изменения</small></div></li>
+<li data-branch="change" hidden><div class="repo-row" data-file="folder"><code>buddy-dialogue-mvp/</code><small></small></div><ul>
+<li><div class="repo-row"><code>.openspec.yaml</code><small>Метаданные</small></div></li>
+<li><div class="repo-row" data-file="proposal"><code>proposal.md</code><small></small></div></li>
+<li><div class="repo-row" data-file="delta"><code>specs/spoken-dialogue/spec.md</code><small></small></div></li>
+<li><div class="repo-row" data-file="design"><code>design.md</code><small></small></div></li>
+<li><div class="repo-row" data-file="tasks"><code>tasks.md</code><small></small></div></li>
+</ul></li>
+<li><code>archive/</code><ul data-branch="archive" hidden></ul></li>
+</ul></li></ul></li>
+<li><div class="repo-row" data-file="code"><code>desktop/ · server/ · e2e/</code><small></small></div></li>
+</ul></div>
+<div class="repo-notes">
+<div class="repo-chat-heading"><b id="repo-chat-title">Новые записи · <span data-stage-name></span></b><small>Учебный пример</small></div>
+<p class="repo-history" data-chat-history></p>
+<ol class="repo-chat-log" aria-labelledby="repo-chat-title"></ol>
+<p class="repo-next" aria-live="polite"><b>Дальше:</b> <span data-stage-next></span></p>
+</div>
+</div>
+<aside>На экране — учебный маршрут изменения Buddy, а не обязательная последовательность. Explore можно пропустить. Sync показан отдельно, чтобы различить перенос требований и перемещение папки. При Archive без отдельного Sync агент предложит применить оставшуюся дельту перед переносом папки. Служебный .openspec.yaml задаёт метаданные изменения, а не требования.</aside></section>
+
+<section><h2>Какие документы нужны перед реализацией?</h2><figure><svg class="artifact-graph" viewBox="0 0 940 200" role="img" aria-labelledby="graph-title"><title id="graph-title">Proposal открывает подготовку спеки и дизайна. Оба документа служат входом для задач; затем можно применить план.</title><defs><marker id="artifact-tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6"/></marker></defs><g marker-end="url(#artifact-tip)"><path d="M222 100H250V49H283"/><path d="M222 100H250V151H283"/><path d="M498 49H528V100H557"/><path d="M498 151H528V100H557"/><path d="M728 100H776"/></g><rect x="36" y="73" width="184" height="54" rx="6"/><rect x="286" y="22" width="212" height="54" rx="6"/><rect x="286" y="124" width="212" height="54" rx="6"/><rect x="560" y="73" width="168" height="54" rx="6"/><rect x="779" y="73" width="125" height="54" rx="6"/><text x="128" y="100">proposal.md</text><text x="392" y="49">Дельта спецификации</text><text x="392" y="151">design.md</text><text x="644" y="100">tasks.md</text><text x="842" y="100">apply</text></svg><figcaption>Стрелка: результат слева нужен для подготовки следующего шага. Базовая схема <code>spec-driven</code>.</figcaption></figure><p><code>openspec status --change &lt;имя&gt;</code> показывает, какие артефакты готовы. К <code>apply</code> переходят после того, как владелец согласовал требования и план.</p><aside>После proposal спецификации и дизайн можно подготовить в любом порядке. Дизайн не нужен каждой мелкой задаче. Если поведение не меняется, например при чистом рефакторинге, схема допускает явный отказ от дельты через skip_specs: true. Не выдумываем изменение требований, чтобы заполнить шаблон.</aside></section>
+
+<section><h2>Proposal: зачем и что меняется</h2><p>Пример артефакта: первое изменение для Buddy, приложения для разговорной практики английского.</p><pre><code>## Why
+Buddy даёт возможность практиковать разговорный английский голосом
+без переключения между записью и ручной отправкой.
+
+## What Changes
+- Отпускание пробела завершает запись и сразу отправляет аудио.
+- Buddy показывает транскрипт и текстовый ответ.
+- В MVP нет озвучивания, разбора ошибок и сохранения между запусками.</code></pre><p class="ref"><a href="https://github.com/sergeypospelov/buddy/blob/main/openspec/changes/archive/2026-12-05-buddy-dialogue-mvp/proposal.md">Buddy · proposal.md</a> · сокращённый фрагмент</p><aside>В полном proposal также перечислены затронутые возможности (Capabilities) и компоненты (Impact). Здесь добавляется spoken-dialogue — устойчивая возможность продукта, а не название одноразовой работы. Дальше ищем её дельту под тем же путём.</aside></section>
+
+<section><h2>Дельта: какое поведение добавляем</h2><pre><code>## ADDED Requirements
+### Requirement: Запись и отправка голосовой реплики
+Buddy SHALL начинать запись при нажатии пробела
+и отправлять непустую запись при отпускании. …
+
+#### Scenario: [SD-002] Отправка по отпусканию пробела
+- **WHEN** пользователь зажимает пробел, говорит и отпускает пробел
+- **THEN** Buddy завершает запись и сразу отправляет
+  одну голосовую реплику на бэкенд</code></pre><p>В дельте также бывают <code>MODIFIED</code>, <code>REMOVED</code> и <code>RENAMED</code>. Это операции над требованиями, а не разметка Git diff.</p><p class="ref"><a href="https://github.com/sergeypospelov/buddy/blob/main/openspec/changes/archive/2026-12-05-buddy-dialogue-mvp/specs/spoken-dialogue/spec.md">Buddy · дельта spoken-dialogue</a> · сокращённый фрагмент</p><aside>В лекции использовали Given / When / Then. Здесь архивный сценарий объединяет нужные условия со событием в WHEN. SHALL/MUST задаёт обязательное поведение; ### Requirement и #### Scenario — заголовки формата. MODIFIED содержит полную новую редакцию требования, а не только исправленные строки. Сценарий ещё не исполняется сам по себе.</aside></section>
+
+<section><h2>Design: как реализовать поведение</h2><p class="callout"><b>Решение в <code>design.md</code>:</b> один запрос на голосовую реплику, без отдельного запроса за результатом.</p><div class="cols"><div><b>Решение из Buddy</b><p>После отпускания пробела один <code>POST /v1/turns</code> передаёт аудио и историю. Go возвращает <code>transcript</code> и <code>reply</code> вместе.</p></div><div><b>Почему так</b><p>Для короткой реплики один запрос проще очереди и опроса статуса. Потоковую выдачу в MVP не включили.</p></div></div><p class="ref"><a href="https://github.com/sergeypospelov/buddy/blob/main/openspec/changes/archive/2026-12-05-buddy-dialogue-mvp/design.md">Buddy · design.md</a> · сокращённое изложение</p><aside>Когда обсуждали, показать ли транскрипт раньше ответа, это было не просто архитектурной заменой: менялся бы видимый пользователем порядок событий. В обсуждении договорились оставить один ответ на реплику. Само требование SD-002 не называет HTTP-маршрут: контракт API уточняется в дизайне.</aside></section>
+
+<section><h2>Tasks: как разложить реализацию</h2><pre><code>## 1. Первый сквозной голосовой ход
+- [x] 1.5 Собрать основной экран по дизайн-документу.
+  Расширить E2E до голосового хода через Go с заглушкой AI:
+  не отправлять запрос до отпускания пробела;
+  после отпускания — один запрос, затем транскрипт и ответ.
+  Сценарии: SD-001, SD-002, SD-005.</code></pre><p>Чек-бокс отмечает завершение задачи. Он не заменяет результат теста. <code>openspec/changes/…/tasks.md</code> — план конкретного изменения; корневой <code>tasks.md</code> в Buddy — каталог заданий.</p><p class="ref"><a href="https://github.com/sergeypospelov/buddy/blob/main/openspec/changes/archive/2026-12-05-buddy-dialogue-mvp/tasks.md">Buddy · tasks.md</a> · сокращённый фрагмент</p><aside>Сначала агент читает требования и дизайн, затем предлагает задачи. Владелец смотрит, покрывает ли план ожидаемое поведение и не затесалась ли новая функция. Применение плана отмечает успешно выполненные чек-боксы по мере работы. Изменение задачи не должно молча менять спецификацию.</aside></section>
+
+<section><h2>Config: что проект добавляет к инструкциям</h2><pre><code>schema: spec-driven
+context: |
+  Buddy — десктопное приложение для практики английского.
+rules:
+  proposal:
+    - Одно изменение — один проверяемый результат.
+  specs:
+    - Присваивай сценариям с E2E-покрытием стабильные ID.</code></pre><p><code>context</code> передаёт общие сведения; <code>rules</code> добавляет инструкции для выбранного артефакта. Правило о размере изменения — <b>инструкция агенту, а не автоматический лимит</b>.</p><p class="ref"><a href="https://github.com/sergeypospelov/buddy/blob/main/openspec/config.yaml">Buddy · config.yaml</a> · сокращённый фрагмент</p><aside>В чате о Buddy из общего контекста убрали детали временного MVP и оставили назначение продукта и бэкенда. Версию требований и технические решения храним там, где им место. Для инструкций на этапах apply и archive существует отдельное поле operations.</aside></section>
+
+<section><h2>Что остаётся после архивирования?</h2><div class="cols"><div><b>Основная спецификация</b><pre><code>openspec/specs/
+  spoken-dialogue/spec.md
+
+## Requirements
+### Requirement: Запись и отправка
+#### Scenario: [SD-002] …</code></pre></div><div><b>История изменения</b><pre><code>openspec/changes/archive/
+  2026-12-05-buddy-dialogue-mvp/
+    proposal.md
+    specs/spoken-dialogue/spec.md
+    design.md
+    tasks.md</code></pre></div></div><p><b>Sync</b> применяет дельту к основной спецификации, сохраняя ID <code>SD-002</code>. <b>Archive</b> перемещает папку. Если дельту не синхронизировали, само архивирование основную спецификацию не обновит.</p><p class="ref"><a href="https://github.com/sergeypospelov/buddy/blob/main/openspec/specs/spoken-dialogue/spec.md">Buddy · действующая спецификация</a></p><aside>При архивировании агент предлагает синхронизировать оставшиеся дельты. В Buddy основной документ получил четыре требования и восемь сценариев с сохранением ID. Архив OpenSpec не заменяет Git: он хранит документы работы в дереве проекта, а Git хранит историю их редакций и кода.</aside></section>
+
+<section><h2>Скиллы OpenSpec: от идеи к плану</h2><p><code>/openspec</code> — общий вход. Он выясняет состояние проекта и либо отвечает, либо направляет запрос нужному скиллу. Можно вызвать его напрямую или назвать конкретный скилл.</p><table><thead><tr><th>Команда в Veai CLI</th><th>Когда использовать и что получится</th></tr></thead><tbody>
+<tr><th scope="row"><code>/openspec-explore</code></th><td>Задача ещё не ясна. Агент читает проект, обсуждает варианты; по умолчанию ничего не записывает.</td></tr>
+<tr><th scope="row"><code>/openspec-propose</code></th><td>Задача определена. Агент готовит артефакты изменения по схеме и останавливается до реализации.</td></tr>
+<tr><th scope="row"><code>/openspec-update-change</code></th><td>После ревью нужно изменить существующий план. Агент предлагает согласованные правки артефактов, не меняя код.</td></tr>
+</tbody></table><p class="ref"><a href="https://openspec.dev/docs/skills">OpenSpec · Skills</a> · три из шести скиллов профиля <code>core</code>, плюс общий вход</p><aside>На этапе ревью можно и отредактировать Markdown самостоятельно. Наличие файлов не означает, что владелец уже принял решения. В учебном процессе сначала согласуем требования и сценарии, затем — декомпозицию.</aside></section>
+
+<section><h2>Скиллы OpenSpec: от плана к архиву</h2><table><thead><tr><th>Команда в Veai CLI</th><th>Что делает агент</th></tr></thead><tbody>
+<tr><th scope="row"><code>/openspec-apply-change</code></th><td>Читает документы изменения, реализует незавершённые задачи, отмечает завершённые. При блокере останавливается.</td></tr>
+<tr><th scope="row"><code>/openspec-sync-specs</code></th><td>Переносит дельту в основные спецификации, оставляя изменение активным.</td></tr>
+<tr><th scope="row"><code>/openspec-archive-change</code></th><td>Архивирует завершённое изменение; если дельта ещё не перенесена, предлагает синхронизацию.</td></tr>
+</tbody></table><p>Владелец ревьюит код и решает, можно ли закрыть изменение. Заполненный чек-лист не гарантирует, что поведение соответствует спецификации.</p><aside>Это оставшиеся три скилла core. Выполнить apply можно из новой сессии с тем же именем изменения: агент ориентируется на сохранённые файлы и чек-боксы. Не путайте продолжение apply с --resume у Veai Workflow: там механизм другой.</aside></section>
+
+<section><h2>Дополнительные скиллы: когда они нужны?</h2><table><thead><tr><th>Скилл</th><th>Назначение</th></tr></thead><tbody>
+<tr><th scope="row"><code>openspec-new-change</code></th><td>Создать пустую папку изменения с метаданными.</td></tr>
+<tr><th scope="row"><code>openspec-continue-change</code></th><td>Подготовить один следующий доступный артефакт.</td></tr>
+<tr><th scope="row"><code>openspec-ff-change</code></th><td>Подготовить все нужные для реализации артефакты за один проход.</td></tr>
+<tr><th scope="row"><code>openspec-verify-change</code></th><td>Дать отчёт о соответствии реализации документам; ничего не исправлять и не архивировать.</td></tr>
+<tr><th scope="row"><code>openspec-bulk-archive-change</code></th><td>Согласовать и архивировать несколько завершённых изменений.</td></tr>
+<tr><th scope="row"><code>openspec-onboard</code></th><td>Провести пользователя через учебный цикл на реальном изменении.</td></tr>
+</tbody></table><p class="ref"><a href="https://openspec.dev/docs/profiles">OpenSpec · Profiles</a> · в Buddy к набору <code>core</code> добавлены <code>continue</code> и <code>verify</code></p><aside>Профиль задаёт, какие инструкции устанавливаются; не каждый шаг требует отдельного скилла. В Buddy continue добавили для поэтапной подготовки tasks после proposal, specs и design. Propose обычно готовит их все сразу; ff — альтернативный быстрый путь из расширенного набора. Чтобы изменить набор: openspec config profile, затем openspec update для проекта.</aside></section>
+
+<section><h2>Buddy: продукт и репозиторий</h2><div class="cols"><div><b>Для чего нужен Buddy</b><p>Практиковать разговорный английский без собеседника. Пользователь говорит, Buddy отвечает текстом и учитывает предыдущие реплики. В MVP нет итогового разбора ошибок, озвучивания и сохранения бесед.</p></div><div><b>Зачем открывать репозиторий</b><p>Это исходная версия для лайв-демо и вашей практики. В <a href="https://github.com/sergeypospelov/buddy">репозитории Buddy</a> есть код, <code>README.md</code> с запуском, спецификации в <code>openspec/</code> и будущие улучшения в корневом <code>tasks.md</code>.</p></div></div><aside>В живом показе используем тот же репозиторий, который студенты позже форкнут. На следующем слайде разберём только путь одной реплики, без деталей API.</aside></section>
+
+<section><h2>Как устроен Buddy: путь одной реплики</h2><figure><svg class="artifact-graph" viewBox="0 0 1040 172" role="img" aria-labelledby="buddy-flow-title"><title id="buddy-flow-title">Клиент отправляет Go-серверу аудио и историю беседы. Go обращается к Groq для распознавания и генерации. Сервер возвращает клиенту транскрипт и ответ.</title><defs><marker id="buddy-flow-tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6"/></marker></defs><rect x="10" y="44" width="220" height="88" rx="6"/><rect x="420" y="44" width="200" height="88" rx="6"/><rect x="810" y="44" width="220" height="88" rx="6"/><g marker-end="url(#buddy-flow-tip)"><path d="M231 81H415"/><path d="M621 81H805"/><path d="M419 112H235"/><path d="M809 112H625"/></g><text x="120" y="73" font-weight="650">Клиент</text><text x="120" y="104">Electron + Next.js</text><text x="520" y="73" font-weight="650">Go-сервер</text><text x="520" y="104">REST API</text><text x="920" y="73" font-weight="650">Groq</text><text x="920" y="104">Внешний сервис</text><text x="325" y="60">аудио + история</text><text x="715" y="60">запросы к моделям</text><text x="325" y="147">транскрипт + ответ</text><text x="715" y="147">результаты моделей</text></svg></figure><p>Клиент записывает звук и показывает диалог. Go-сервер сначала запрашивает распознавание, затем генерацию ответа. Клиент получает транскрипт и ответ вместе.</p><aside>Клиент находится в desktop/, сервер — в server/. В текущей версии клиент хранит историю разговора в памяти и не обращается к Groq напрямую.</aside></section>
+
+<section><h2>Из чата Buddy: реплика → решение в файле</h2><ol class="decision-log" aria-label="Решения владельца и артефакты OpenSpec">
+<li><blockquote>«Для MVP пока достаточно общения без разбора ошибок».</blockquote><span class="arrow" aria-hidden="true">→</span><p><b><code>proposal.md</code>.</b> В MVP — диалог. Разбор и озвучивание вынесли в каталог будущих задач.</p></li>
+<li><blockquote>«Ты нажал пробел, говоришь, отпустил пробел…»</blockquote><span class="arrow" aria-hidden="true">→</span><p><b>Дельта спецификации · SD-002.</b> Одна отправка при отпускании пробела. Запись кнопкой описана отдельным сценарием.</p></li>
+<li><blockquote>«Почему бы один эндпоинт сразу же не транскрибировал и не возвращал ответ?»</blockquote><span class="arrow" aria-hidden="true">→</span><p><b><code>design.md</code>.</b> Один запрос на реплику; транскрипт и ответ возвращаются вместе.</p></li>
+</ol><p class="ref">Сокращённые реплики владельца из <code>product-mvp</code> и решения в итоговых документах.</p><aside>Это не история «одна команда — готовое приложение». В чате отдельно уточняли, нужна ли спека на фронтенд и бэкенд: оставили одну возможность spoken-dialogue, поскольку поведение сквозное. Был промежуточный вариант с локальными моделями; в итоге выбрали Groq. Это изменило дизайн и план, а не смысл сценария SD-002.</aside></section>
+
+<section><h2>Из чата Buddy: почему 11 из 11 ещё не конец</h2><div class="cols"><div><b>Сначала связали тесты со сценариями</b><p>Владелец предложил связать E2E и спецификацию. Агент добавил стабильные ID: <code>SD-002</code> есть в дельте, задаче 1.5 и названии теста.</p></div><div><b>Затем не стали архивировать на красном</b><p>Все 11 задач были отмечены, но один из семи E2E упал. Агент остановил архивирование и вынес проблему на ревью.</p></div></div><p class="callout"><b>После исправлений:</b> семь E2E прошли; изменение архивировали, ID сохранили в основной спецификации.</p><p class="ref"><a href="https://github.com/sergeypospelov/buddy/blob/main/e2e/buddy-recording.spec.ts">Buddy · тесты голосового диалога</a> · <a href="https://github.com/sergeypospelov/buddy/pull/2">Изменения в PR #2</a></p><aside>В эпизоде с SD-007 тест повторной отправки сравнивал сеть с исходным WAV, хотя Electron формировал WebM/Opus. Падение само по себе не доказывало дефект повтора. Исправили наблюдение теста: сравнили аудио и историю двух запросов между собой. Отдельно правили поведение при пустом транскрипте. Идентификатор облегчает трассировку, но правильность утверждений теста требует ревью.</aside></section>
+
+<section><h2>Лайв-демо: выбираем и реализуем функцию</h2><ol><li>Запускаем исходный Buddy и выбираем одну небольшую функцию из <a href="https://github.com/sergeypospelov/buddy/blob/main/tasks.md">каталога задач</a>.</li><li>Формулируем один сценарий и согласуем план до <code>apply</code>.</li><li>Реализуем функцию с агентом. Показываем её в приложении и смотрим результат теста по тому же сценарию.</li></ol><aside>Запасной вариант — копирование реплики (№2). При вставке должен появиться только текст выбранной реплики, без имени автора и соседних сообщений. Для полного выполнения нужны и транскрипт пользователя, и ответ Buddy.</aside></section>
+
+<section><h2>Что сохранить после изменения?</h2><ol><li><b>В спецификации — согласованное поведение.</b> К нему можно вернуться без исходного чата.</li><li><b>В плане — задачи, которые следуют из требований.</b> По ним видно, что было сделано для изменения.</li><li><b>В тестах — ожидаемые результаты для конкретных случаев.</b> Прогон показывает, совпал ли с ними фактический результат.</li></ol><p>На следующей паре запустите исходный Buddy в своём форке, проверьте голосовой диалог и начните своё изменение.</p><aside>Здесь можно завершить пару. Два следующих блока — дополнительные и не обязательны для практики.</aside></section>
+
+<section><h2>Impeccable: скилл для работы над интерфейсом</h2><p>Impeccable даёт агенту инструкции для проектирования, оценки и доработки интерфейсов. Это <b>не часть OpenSpec</b> и не CSS-фреймворк.</p><div class="cols"><div><b>Что дать на вход</b><p>Экран, сценарий использования и ограничения: что нужно сохранить, на каком размере проверить, что должно стать понятнее.</p></div><div><b>Что посмотреть на выходе</b><p>Иерархию, состояния, доступность и поведение реального интерфейса. Изменения сверить с согласованным сценарием.</p></div></div><pre><code>/impeccable audit Проверь экран диалога и состояние записи.
+Сначала дай замечания. Код не меняй.</code></pre><p class="ref"><a href="https://github.com/sergeypospelov/buddy/blob/main/.agents/skills/impeccable/SKILL.md">Buddy · Impeccable SKILL.md</a></p><aside>Скилл уже лежит в Buddy. В чате его подключили для проработки окна диалога и состояний записи, ожидания и ошибки; содержание требований осталось в OpenSpec. Не выдавайте визуальное улучшение за изменение продукта, пока владелец его не согласовал.</aside></section>
+
+<section><h2>Скилл или workflow: кто управляет шагами?</h2><table class="skill-comparison">
+<thead><tr><th scope="col">Характеристика</th><th scope="col">Скилл</th><th scope="col">Workflow</th></tr></thead>
+<tbody>
+<tr><th scope="row">Подготовка</th><td class="comparison-plus">Достаточно написать инструкцию.</td><td class="comparison-minus">Нужны скрипт и файлы этапов.</td></tr>
+<tr><th scope="row">Гибкость</th><td class="comparison-plus">Агент подбирает шаги по ситуации.</td><td class="comparison-minus">Новый случай может потребовать отдельной ветки.</td></tr>
+<tr><th scope="row">Порядок шагов</th><td class="comparison-minus">Агент может пропустить обязательный шаг.</td><td class="comparison-plus">Скрипт задаёт шаги и условия перехода.</td></tr>
+<tr><th scope="row">Формат отчёта</th><td class="comparison-minus">Формат можно описать, но скилл его не валидирует.</td><td class="comparison-plus">Схема <code>returns</code> проверяет формат ответа этапа.</td></tr>
+<tr><th scope="row">Ход выполнения</th><td class="comparison-minus">Ход работы приходится восстанавливать по переписке.</td><td class="comparison-plus">Журнал показывает, какие этапы выполнены.</td></tr>
+</tbody></table><p class="callout"><b>Для повторяемого процесса с обязательными шагами выбирайте workflow.</b> Скилл лучше подходит для гибких рекомендаций.</p><aside>Пример: скилл напоминает агенту сначала написать падающий тест. В workflow скрипт не запустит Green, пока Red не вернёт ожидаемый статус. Это гарантирует порядок, но не правильность вывода агента: причину падения всё равно сверяют с выводом теста. Скилл и workflow могут дополнять друг друга: workflow управляет шагами, скилл даёт рекомендации для работы внутри этапа.</aside></section>
+
+<section><h2>Из чего состоит workflow в Veai CLI?</h2><div class="cols"><div><pre><code>.veai/workflows/tdd-scenario/
+├── WORKFLOW.ts
+├── red.md
+├── green.md
+└── refactor.md</code></pre><p>Для всех проектов — <code>~/.veai/workflows/</code>.</p></div><div><b>Скрипт задаёт управление</b><p><code>meta.name</code> — команда запуска. <code>args</code> — текст после неё. <code>stage()</code> запускает один этап. Для независимых задач есть <code>forEach()</code> и <code>parallel()</code>.</p><b>Markdown задаёт работу этапа</b><p>У этапа есть <code>name</code>, промпт и, при необходимости, схема <code>returns</code>.</p></div></div><p class="ref"><a href="https://veai.ru/docs/cli/automation/workflows">Veai CLI · Workflows</a></p><aside>Veai ищет непосредственные подпапки с WORKFLOW.ts, имя папки не определяет имя команды. В TypeScript нет произвольного импорта и прямого доступа к файлам; действия в проекте выполняет агент этапа. При желании профили моделей указывают в параметрах stage(), не во frontmatter.</aside></section>
+
+<section><h2>Как результат Red управляет следующим шагом?</h2><div class="cols"><div><b>Фрагмент <code>red.md</code></b><pre><code>---
+name: red
+returns:
+  state: expected-fail | blocked
+  evidence: string
+---
+Напиши и запусти тест для {{scenario}}.
+expected-fail: тест упал из-за отсутствия поведения.
+blocked: тест уже проходит или упал по другой причине.
+Приведи команду и вывод теста.</code></pre></div><div><b>Фрагмент <code>WORKFLOW.ts</code></b><pre><code>const red = await stage("red", {
+  scenario: args,
+}) as { state: string; evidence: string }
+
+if (red.state !== "expected-fail") {
+  throw new Error(red.evidence)
+}
+// Здесь только начинается Green.</code></pre></div></div><p><code>returns</code> проверяет <b>форму отчёта</b>, а не причину падения. Скрипт ветвится по статусу субагента; причину нужно сверить с командой и выводом теста.</p><aside>В {{scenario}} подставляется значение, переданное из скрипта. Имя этапа в stage — строковый литерал, а не вычисляемая строка. В учебном фрагменте Green/Refactor не реализованы: остановка при неожидаемом результате показана отдельно. Полный промпт для создания workflow — ниже.</aside></section>
+
+<section><h2>Как запустить, посмотреть и продолжить</h2><ol><li>Перед запуском попросите Veai вызвать <code>check_workflow</code>: он валидирует структуру, но не запускает этапы.</li><li>В терминальном интерфейсе <code>/workflows</code> показывает доступные сценарии и их запуски. Команда <code>/tdd-scenario &lt;ID&gt;</code> запустит пример, когда он создан.</li><li>Для остановленного или неуспешного запуска: <code>/tdd-scenario --resume &lt;id-запуска&gt;</code>. Совпавшие завершённые этапы берутся из журнала.</li></ol><pre><code>veai --workflow tdd-scenario &lt;ID&gt;    # запуск без интерфейса</code></pre><p class="callout">Этапы не запрашивают разрешения отдельно. <b>Без интерфейса подтверждения нет:</b> прочитайте файлы workflow до ввода команды.</p><p>Чтобы повторить Red после устранения причины <code>blocked</code>, начните новый прогон: <code>--resume</code> может взять прежний отчёт из журнала.</p><aside>При продолжении скрипт воспроизводится с начала с прежними аргументами, а совпавшие вызовы получают сохранённые результаты. Если промпт этапа изменился, он может запуститься снова: не стоит менять входные файлы и ожидать, что журнал проверит их содержимое. В CLI итог headless-запуска — stdout, прогресс — stderr.</aside></section>
+
+<section><h2>TDD workflow: что поручить агенту подготовить?</h2><div class="cols"><div><b>Вход</b><p>Один согласованный сценарий OpenSpec по ID или пути. Без определённого ожидаемого поведения workflow останавливается.</p></div><div><b>Отчёт будущего прогона</b><p>Команды и результаты тестов, список изменённых файлов для ревью. Без автоматического коммита, push или архивации.</p></div></div><ol><li><b>Red:</b> новый тест падает именно из-за отсутствующего поведения.</li><li><b>Green:</b> минимальная реализация; запускаем тот же тест с теми же ожиданиями. Если он не проходит, к Refactor не переходим.</li><li><b>Refactor:</b> упрощаем при необходимости и повторяем затронутые тесты.</li></ol><p class="callout"><a href="tdd-workflow-prompt.md"><b>Открыть готовый промпт для Veai CLI</b></a> · создаём <code>WORKFLOW.ts</code> и три файла этапов, без запуска.</p><aside>Промпт задаёт условия остановки: тест уже проходил, не собирается, сломалось окружение или осталась ошибка после реализации. Прежде чем использовать сгенерированный workflow, прочитайте его и проверьте структуру. Для демонстрации можно ограничиться созданием и разбором файлов.</aside></section>
+
+</main><script>
+(() => {
+  const view = document.querySelector('#repo-states');
+  const slider = view.querySelector('#repo-stage');
+  const labels = [...view.querySelectorAll('.repo-stages li')];
+  const branch = key => view.querySelector(`[data-branch="${key}"]`);
+  const change = branch('change');
+  const log = view.querySelector('.repo-chat-log');
+  const roles = {
+    owner: ['Владелец', 'M10 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM4 17v-1a6 4 0 0 1 12 0v1'],
+    agent: ['AI агент', 'M4 7h12v9H4z M10 7V4 m-3 7h.1 m5.9 0h.1 M8 14h4'],
+    skill: ['Вызов скилла', 'M11 2 5 11h4l-1 7 7-10h-5l1-6Z'],
+    tool: ['Вызов инструмента', 'M3 4h14v12H3z M6 7l3 3-3 3 m5 0h3'],
+    result: ['Результат инструмента', 'M3 10l4 4 9-9'],
+  };
+  const stages = [
+    { next: 'Когда задача ясна, подготовить предложение.', entries: [
+      ['skill', '/openspec-explore'],
+      ['owner', 'Хочу говорить по-английски, а ответ получать текстом.'],
+      ['agent', 'Когда отправляем запись: сразу или после подтверждения?'],
+      ['owner', 'Сразу, когда отпускаю пробел.'],
+    ] },
+    { next: 'Согласовать требования и план.', entries: [
+      ['skill', '/openspec-propose'],
+      ['tool', 'openspec new change buddy-dialogue-mvp'],
+      ['result', 'Создана папка изменения с .openspec.yaml.'],
+      ['agent', 'Записал предложение, дельту, дизайн и задачи. Код не менял.'],
+    ] },
+    { next: 'После согласования поручить реализацию.', entries: [
+      ['agent', 'SD-002: при отпускании пробела отправляем ровно одну реплику. В плане есть тест на этот случай.'],
+      ['owner', 'Сценарий и план согласованы. Можно реализовывать.'],
+    ] },
+    { next: 'После приёмки выполнить Sync или перейти к Archive.', entries: [
+      ['skill', '/openspec-apply-change buddy-dialogue-mvp'],
+      ['agent', 'Добавил отправку при отпускании пробела. Запускаю E2E.'],
+      ['tool', 'npm --prefix e2e test -- --grep SD-002'],
+      ['result', 'Тест прошёл: после отпускания ушёл один запрос.'],
+    ] },
+    { next: 'Архивировать завершённое изменение.', entries: [
+      ['owner', 'Принимаю. Перенеси согласованные требования в основную спецификацию.'],
+      ['skill', '/openspec-sync-specs buddy-dialogue-mvp'],
+      ['tool', 'Записать openspec/specs/spoken-dialogue/spec.md'],
+      ['result', 'Основная спецификация обновлена. Папка изменения на месте.'],
+    ] },
+    { next: 'Для новой доработки открыть отдельное изменение.', entries: [
+      ['skill', '/openspec-archive-change buddy-dialogue-mvp'],
+      ['tool', 'Переместить папку изменения в openspec/changes/archive/'],
+      ['result', 'Папка в архиве. Дельта уже перенесена на этапе Sync.'],
+    ] },
+  ];
+  function renderChat(step) {
+    const earlier = stages.slice(0, step).reduce((n, stage) => n + stage.entries.length, 0);
+    view.querySelector('[data-chat-history]').textContent = earlier
+      ? `Ранее в чате: ${earlier} · См. предыдущие этапы`
+      : 'Начало диалога';
+    const svg = 'http://www.w3.org/2000/svg';
+    log.replaceChildren(...stages[step].entries.map(([role, text]) => {
+      const entry = document.createElement('li');
+      entry.dataset.role = role;
+      const [name, shape] = roles[role];
+      const icon = document.createElementNS(svg, 'svg');
+      icon.setAttribute('class', 'repo-chat-icon');
+      icon.setAttribute('viewBox', '0 0 20 20');
+      icon.setAttribute('aria-hidden', 'true');
+      const path = document.createElementNS(svg, 'path');
+      path.setAttribute('d', shape);
+      icon.append(path);
+      const message = document.createElement('div');
+      const label = document.createElement('b');
+      label.className = 'repo-chat-role';
+      label.textContent = name;
+      const content = document.createElement(role === 'skill' || role === 'tool' ? 'code' : 'span');
+      content.textContent = text;
+      message.append(label, content);
+      entry.append(icon, message);
+      return entry;
+    }));
+  }
+  const rows = Object.fromEntries([...view.querySelectorAll('[data-file]')].map(row => [row.dataset.file, row]));
+  function status(key, text, highlight = false, absent = false) {
+    const row = rows[key];
+    row.querySelector('small').textContent = text;
+    row.toggleAttribute('data-highlight', highlight);
+    row.toggleAttribute('data-absent', absent);
+  }
+  function render() {
+    const step = slider.valueAsNumber;
+    const archived = step === 5;
+    const name = labels[step].textContent;
+    labels.forEach((label, i) => {
+      if (i === step) label.setAttribute('aria-current', 'step');
+      else label.removeAttribute('aria-current');
+    });
+    slider.style.setProperty('--position', `${100 * step / (stages.length - 1)}%`);
+    slider.setAttribute('aria-valuetext', name);
+    branch('empty').hidden = step > 0 && !archived;
+    branch('archive').hidden = !archived;
+    change.hidden = step === 0;
+    const parent = branch(archived ? 'archive' : 'active');
+    if (change.parentElement !== parent) parent.prepend(change);
+    rows.folder.querySelector('code').textContent = `${archived ? '2026-12-05-' : ''}buddy-dialogue-mvp/`;
+    status('folder', archived ? 'В архиве' : 'Активное изменение', step === 1 || archived);
+    status('spec', step < 4 ? 'Ещё нет' : step === 4 ? 'Создана из дельты' : 'Действующая', step === 4, step < 4);
+    status('code', step < 3 ? 'Без изменений' : step === 3 ? 'Реализация и тесты' : 'Реализовано', step === 3);
+    for (const key of ['proposal', 'delta', 'design', 'tasks']) {
+      const text = step === 1 ? 'Черновик' : step === 2 ? 'Согласовано' : 'Без изменений';
+      status(key, text, step === 1 || step === 2);
+    }
+    if (step >= 4) status('delta', 'Дельта перенесена');
+    if (step >= 3) status('tasks', step === 3 ? 'Отмечается выполнение' : 'Задачи выполнены', step === 3);
+    view.querySelector('[data-stage-name]').textContent = name;
+    view.querySelector('[data-stage-next]').textContent = stages[step].next;
+    renderChat(step);
+  }
+  slider.addEventListener('input', render);
+  render();
+})();
+</script></body></html>
