@@ -40,8 +40,8 @@
     <nav aria-label="Лекции и разделы"><a class="session-menu-home" href="index.html">Оглавление темы</a>${sessions.map(({title, chapters}, i) => `
       <details name="session-menu-group"${sessions[i] === currentSession ? ' open' : ''}>
         <summary${sessions[i] === currentSession ? ' aria-current="page"' : ''}>${i + 1}. ${title}</summary>
-        <ul>${chapters.map(([start, name], n) => `<li><a href="${sessions[i] === currentSession ? '' : `part-${i + 1}.html`}#${start}">${n + 1}. ${name}</a></li>`).join('')}
-        <li><a class="session-menu-cover" href="${sessions[i] === currentSession ? '' : `part-${i + 1}.html`}#1">Титульный слайд</a></li></ul>
+        <ul><li><a class="session-menu-cover" href="${sessions[i] === currentSession ? '' : `part-${i + 1}.html`}#1">Титульный слайд</a></li>
+        ${chapters.map(([start, name], n) => `<li><a href="${sessions[i] === currentSession ? '' : `part-${i + 1}.html`}#${start}">${n + 1}. ${name}</a></li>`).join('')}</ul>
       </details>`).join('')}
     </nav></dialog>`);
   const menu = document.querySelector('#session-menu');
