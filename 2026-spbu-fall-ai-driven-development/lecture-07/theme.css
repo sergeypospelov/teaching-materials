@@ -43,7 +43,7 @@ main section .steps span { font-size: 1rem }
 .deck-tools button:disabled {opacity:.45;cursor:default}
 .deck-tools #counter {margin-right:auto; font-variant-numeric:tabular-nums}
 .slide-track { position:sticky; top:0; z-index:3; appearance:none; display:block; width:100%; height:24px; margin:0; padding:0; border:0; cursor:pointer; background:linear-gradient(to right,var(--teal) var(--played),var(--line) var(--played)) center / 100% 5px no-repeat var(--paper) }
-.slide-track::-webkit-slider-thumb {appearance:none;width:12px;height:12px;border:2px solid var(--paper);border-radius:50%;background:var(--teal)}
-.slide-track::-moz-range-thumb {width:9px;height:9px;border:2px solid var(--paper);border-radius:50%;background:var(--teal)}
+.slide-track::-webkit-slider-thumb {appearance:none;opacity:0}
+.slide-track::-moz-range-thumb {opacity:0}
 @media print { .deck {display:block} .course-bar,.deck-controls,.slide-track,.deck aside {display:none!important} .deck main>section[hidden] {display:block!important;break-before:page} }
 
