@@ -13,22 +13,22 @@ body { margin: 0 }
 footer .menu-link { color: var(--blue); background: var(--soft); border: 1px solid var(--line); border-radius: 5px; padding: .38em .7em; font-weight: 650; text-decoration: none }
 footer .menu-link:hover { text-decoration: underline }
 th { background: var(--soft) }
-.course-page main { width: min(1240px,100%); margin: 0 auto; padding: 1.6vh 5vw 3vh }
-main h1 { font-size: clamp(2rem,6vw,3.8rem); line-height: 1.09; letter-spacing: -.03em; text-wrap: balance; color: var(--blue); margin: .15em 0 .45em }
-main h2 { font-size: clamp(1.7rem,4vw,2.7rem) }
-.course-page p { margin: .62em 0 }
+.course-page main, main:has(> section:first-child:not([hidden]) h1) { width: min(100%,calc(48rem + 12vw)); margin: 0 auto; padding: clamp(2rem,7vw,5rem) 6vw }
+main h1 { font-size: clamp(2rem,6vw,3.8rem); line-height: 1.08; letter-spacing: normal; text-wrap: wrap; color: var(--ink); margin: .35em 0 .7em }
+main h2 { font-size: clamp(1.6rem,3vw,2rem); line-height: 1.15; letter-spacing: normal }
+.course-page main header p { color: #48616b }
+main .def { font-size: 1rem }
+main section :is(small,figcaption,.ref) { font-size: .8333rem }
+main section :is(.split,.three,.steps) b { font-size: 1.2rem }
+main section .steps span { font-size: 1rem }
 .course-page .status { color: var(--muted) }
-.session-list { list-style: none; padding: 0; margin: 1em 0; border-top: 1px solid var(--line) }
-.session-list a { display: grid; grid-template-columns: 2.05em 1fr auto; align-items: center; gap: .75em; padding: .55em .2em; border-bottom: 1px solid var(--line); color: var(--blue); text-decoration: none }
+.session-list { list-style: none; padding: 0; margin: 1em 0; border-bottom: 1px solid var(--line) }
+.session-list li { border-top: 1px solid var(--line) }
+.session-list a { display: block; padding: .85rem .25rem; color: var(--blue); text-decoration: none }
 .session-list a:hover strong, .session-list a:focus-visible strong { text-decoration: underline }
-.session-list .num { display: grid; place-items: center; width: 2.05em; height: 2.05em; border-radius: 50%; background: var(--teal); color: white; font-variant-numeric: tabular-nums }
 .session-list strong { font-size: 1.2rem }
-.session-list small { color: var(--muted); font-size: .83rem }
+.session-list small { display: block; color: var(--muted); font-size: .8333rem }
 :focus-visible { outline: 3px solid #197a91; outline-offset: 3px }
 @media (max-width:700px) {
   .course-bar { flex-wrap: wrap; gap: .4em .8em; padding: .4rem 5vw }
-  .course-page main { padding: 1rem 5vw 2rem }
-  .session-list a { grid-template-columns: 2.05em 1fr; gap: .15em .65em }
-  .session-list .num { grid-row: span 2 }
-  .session-list small { grid-column: 2 }
 }
