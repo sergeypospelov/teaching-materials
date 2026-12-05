@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Пара 2 · Разработка с OpenSpec</title><link rel="stylesheet" href="theme.css"><script defer src="deck.js"></script>
+<title>Пара 2 · Разработка с OpenSpec</title><link rel="stylesheet" href="theme.css?v=3"><script defer src="deck.js?v=3"></script>
 <style>
 .openspec { min-width:0; overflow-wrap:anywhere }
 .openspec h2 { margin:.4em 0 .6em }
@@ -10,9 +10,13 @@
 .openspec code { font-family:ui-monospace,monospace }
 .openspec .ref,.openspec figcaption { color:var(--muted) }
 .openspec figure { margin:.8em 0 }
+.openspec .buddy-overview { grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); align-items:start }
+.openspec .buddy-overview figure { margin:0 }
+.openspec .buddy-overview img { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:5px }
+.openspec .buddy-overview figcaption { margin-top:.35em }
 .openspec li + li { margin-top:.28em }
 .openspec .agenda li { margin:0 }
-.openspec details,.openspec aside { margin-top:.75em; padding-top:.45em; border-top:1px solid var(--line) }
+.openspec details { margin-top:.75em; padding-top:.45em; border-top:1px solid var(--line) }
 .openspec details p { margin:.4em 0 }
 .openspec summary { cursor:pointer; color:var(--blue); font-weight:650 }
 .openspec table { width:100%; border-collapse:collapse }
@@ -75,22 +79,17 @@
 .openspec .skill-comparison tbody td + td { border-inline-start:1px solid var(--paper) }
 @media(max-width:700px) { .repo-view { grid-template-columns:1fr } .repo-stages { font-size:13px } }
 @media(max-width:700px) {
-  .openspec .cols,.openspec .flow { grid-template-columns:1fr }
+  .openspec .cols,.openspec .flow,.openspec .buddy-overview { grid-template-columns:1fr }
   .openspec pre,.openspec td code { overflow-wrap:anywhere }
   .openspec .skill-comparison :is(th,td) { padding:.35em .4em }
   .openspec .decision-log li { grid-template-columns:1fr; gap:.35em }
   .openspec .decision-log .arrow { transform:rotate(90deg); justify-self:start }
 }
 </style></head>
-<body class="deck" data-session="Пара 2"><main class="openspec">
+<body class="deck" data-session="2"><main class="openspec">
 <section><h1>Разработка с OpenSpec</h1><p>Пара 2 · Лайвкодинг</p><p>Как согласовать изменение с агентом, реализовать его и принять результат?</p><aside>К концу пары студент сможет найти документы изменения, объяснить, когда начинать реализацию, и обосновать готовность функции по согласованному сценарию и результату теста.</aside></section>
 
-<section><h2>План второй пары</h2><ol class="agenda">
-<li><a href="#3"><span class="num">1</span><b>OpenSpec</b><small>Этапы, файлы и скиллы</small></a></li>
-<li><a href="#17"><span class="num">2</span><b>Приложение Buddy</b><small>Назначение, репозиторий и устройство</small></a></li>
-<li><a href="#21"><span class="num">3</span><b>Лайв-демо</b><small>Выбираем и реализуем одну функцию</small></a></li>
-<li><a href="#23"><span class="num">4</span><b>Impeccable</b><small>Если останется время: работа с интерфейсом</small></a></li>
-<li><a href="#24"><span class="num">5</span><b>Workflow в Veai CLI</b><small>Если останется время: как закрепить порядок работы</small></a></li></ol><aside>До живого показа две части: сначала изучаем OpenSpec, затем знакомимся с приложением и разбираем решения из чата его разработки. После основных выводов — два дополнительных блока, которые не нужны для начала практики.</aside></section>
+<section><h2>План второй пары</h2><ol class="agenda"></ol><aside>До живого показа две части: сначала изучаем OpenSpec, затем знакомимся с приложением и разбираем решения из чата его разработки. После основных выводов — два дополнительных блока, которые не нужны для начала практики.</aside></section>
 
 <section><h2>Что даёт OpenSpec?</h2><p>В новом чате агенту нужно восстановить не всю переписку, а <b>согласованное поведение и план</b>. OpenSpec помогает сохранить оба рядом с кодом.</p><div class="cols"><div><b>CLI задаёт структуру</b><p>Управляет изменениями, показывает состояние артефактов, выдаёт инструкции по схеме и валидирует документы.</p></div><div><b>Скиллы направляют агента</b><p>Подсказывают, какие файлы прочитать или подготовить и когда остановиться для решения владельца.</p></div></div><p class="ref"><a href="https://openspec.dev/docs/quickstart">OpenSpec · Quickstart</a></p><aside>OpenSpec — инструмент для организации работы по спецификации, а не синоним SDD и не генератор, который сам гарантирует корректный код. CLI может валидировать формат документа, но не решает, что действительно нужно пользователю.</aside></section>
 
@@ -206,7 +205,7 @@ rules:
 <tr><th scope="row"><code>openspec-onboard</code></th><td>Провести пользователя через учебный цикл на реальном изменении.</td></tr>
 </tbody></table><p class="ref"><a href="https://openspec.dev/docs/profiles">OpenSpec · Profiles</a> · в Buddy к набору <code>core</code> добавлены <code>continue</code> и <code>verify</code></p><aside>Профиль задаёт, какие инструкции устанавливаются; не каждый шаг требует отдельного скилла. В Buddy continue добавили для поэтапной подготовки tasks после proposal, specs и design. Propose обычно готовит их все сразу; ff — альтернативный быстрый путь из расширенного набора. Чтобы изменить набор: openspec config profile, затем openspec update для проекта.</aside></section>
 
-<section><h2>Buddy: продукт и репозиторий</h2><div class="cols"><div><b>Для чего нужен Buddy</b><p>Практиковать разговорный английский без собеседника. Пользователь говорит, Buddy отвечает текстом и учитывает предыдущие реплики. В MVP нет итогового разбора ошибок, озвучивания и сохранения бесед.</p></div><div><b>Зачем открывать репозиторий</b><p>Это исходная версия для лайв-демо и вашей практики. В <a href="https://github.com/sergeypospelov/buddy">репозитории Buddy</a> есть код, <code>README.md</code> с запуском, спецификации в <code>openspec/</code> и будущие улучшения в корневом <code>tasks.md</code>.</p></div></div><aside>В живом показе используем тот же репозиторий, который студенты позже форкнут. На следующем слайде разберём только путь одной реплики, без деталей API.</aside></section>
+<section><h2>Buddy: продукт и репозиторий</h2><div class="cols buddy-overview"><figure><img src="buddy-home.png" width="960" height="600" alt="Главный экран Buddy до первой реплики: пустой диалог, кнопка «Записать» и подсказка об удержании пробела."><figcaption>Главный экран Buddy перед началом разговора.</figcaption></figure><div><b>Для чего нужен Buddy</b><p>Практиковать разговорный английский без собеседника. Пользователь говорит, Buddy отвечает текстом и учитывает предыдущие реплики. В MVP нет итогового разбора ошибок, озвучивания и сохранения бесед.</p><b>Что есть в репозитории</b><p><a href="https://github.com/sergeypospelov/buddy">Код Buddy</a>, инструкция запуска в <code>README.md</code>, спецификации в <code>openspec/</code> и каталог будущих улучшений в <code>tasks.md</code>.</p></div></div><aside>В живом показе используем тот же репозиторий, который студенты позже форкнут. На следующем слайде разберём только путь одной реплики, без деталей API.</aside></section>
 
 <section><h2>Как устроен Buddy: путь одной реплики</h2><figure><svg class="artifact-graph" viewBox="0 0 1040 172" role="img" aria-labelledby="buddy-flow-title"><title id="buddy-flow-title">Клиент отправляет Go-серверу аудио и историю беседы. Go обращается к Groq для распознавания и генерации. Сервер возвращает клиенту транскрипт и ответ.</title><defs><marker id="buddy-flow-tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6"/></marker></defs><rect x="10" y="44" width="220" height="88" rx="6"/><rect x="420" y="44" width="200" height="88" rx="6"/><rect x="810" y="44" width="220" height="88" rx="6"/><g marker-end="url(#buddy-flow-tip)"><path d="M231 81H415"/><path d="M621 81H805"/><path d="M419 112H235"/><path d="M809 112H625"/></g><text x="120" y="73" font-weight="650">Клиент</text><text x="120" y="104">Electron + Next.js</text><text x="520" y="73" font-weight="650">Go-сервер</text><text x="520" y="104">REST API</text><text x="920" y="73" font-weight="650">Groq</text><text x="920" y="104">Внешний сервис</text><text x="325" y="60">аудио + история</text><text x="715" y="60">запросы к моделям</text><text x="325" y="147">транскрипт + ответ</text><text x="715" y="147">результаты моделей</text></svg></figure><p>Клиент записывает звук и показывает диалог. Go-сервер сначала запрашивает распознавание, затем генерацию ответа. Клиент получает транскрипт и ответ вместе.</p><aside>Клиент находится в desktop/, сервер — в server/. В текущей версии клиент хранит историю разговора в памяти и не обращается к Groq напрямую.</aside></section>
 

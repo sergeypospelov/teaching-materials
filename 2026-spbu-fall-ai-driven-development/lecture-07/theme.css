@@ -7,11 +7,31 @@
 * { box-sizing: border-box }
 body { margin: 0 }
 .course-bar { display: flex; align-items: center; gap: 1em; padding: .35rem 4vw; min-height: 2.2rem; background: var(--paper); border-bottom: 1px solid var(--line); font-size: max(15px,.66rem) }
-.course-bar b { margin-right: auto; font-weight: 650 }
-.course-bar a { color: var(--blue); text-underline-offset: .15em; white-space: nowrap }
-.course-bar .section-name { color: var(--muted) }
-footer .menu-link { color: var(--blue); background: var(--soft); border: 1px solid var(--line); border-radius: 5px; padding: .38em .7em; font-weight: 650; text-decoration: none }
-footer .menu-link:hover { text-decoration: underline }
+.course-state { min-width:0; overflow-wrap:anywhere }
+.course-state b { font-weight:650 }
+.course-state .section-name { color:var(--muted) }
+.sessions-toggle,.session-menu button { font:inherit; cursor:pointer; color:var(--blue); background:var(--paper); border:1px solid var(--line); border-radius:5px; padding:.28em .65em }
+.sessions-toggle { flex:none }
+.session-menu { position:fixed; inset:0 auto 0 0; width:min(26rem, 92vw); max-width:none; height:100%; max-height:none; margin:0; padding:1rem; border:0; border-inline-end:1px solid var(--line); background:var(--paper); color:var(--ink); font-size:16px }
+.session-menu::backdrop { background:rgb(23 46 67 / .36) }
+@media (prefers-reduced-motion:no-preference) {
+  @supports (transition-behavior:allow-discrete) {
+    .session-menu { translate:-100% 0; transition:translate 200ms ease-out, display 200ms allow-discrete, overlay 200ms allow-discrete }
+    .session-menu[open] { translate:0 0 }
+    .session-menu::backdrop { opacity:0; transition:opacity 200ms ease-out, display 200ms allow-discrete, overlay 200ms allow-discrete }
+    .session-menu[open]::backdrop { opacity:1 }
+    @starting-style {
+      .session-menu[open] { translate:-100% 0 }
+      .session-menu[open]::backdrop { opacity:0 }
+    }
+  }
+}
+.session-menu-head { display:flex; justify-content:space-between; align-items:center; gap:.75em; margin-bottom:1em }
+.session-menu nav a { display:block; color:var(--blue); padding:.38em .55em; text-underline-offset:.18em }
+.session-menu details { margin:.6em 0; padding:.45em 0 0; border-top:1px solid var(--line) }
+.session-menu summary { cursor:pointer; color:var(--blue); font-weight:650; padding:.3em .2em }
+.session-menu ul { list-style:none; margin:.2em 0; padding:0 0 0 .65em }
+.session-menu nav [aria-current] { background:var(--soft); border-radius:4px; font-weight:650 }
 th { background: var(--soft) }
 .course-page main, main:has(> section:first-child:not([hidden]) h1) { width: min(100%,calc(48rem + 12vw)); margin: 0 auto; padding: clamp(2rem,7vw,5rem) 6vw }
 main h1 { font-size: clamp(1.75rem,4vw,2.55rem); font-weight: 650; line-height: 1.14; letter-spacing: normal; text-wrap: wrap; color: var(--ink); margin: .35em 0 .7em }
@@ -36,13 +56,14 @@ main section .steps span { font-size: 1rem }
 .agenda small { color:var(--muted) }
 :focus-visible { outline: 3px solid #197a91; outline-offset: 3px }
 @media (max-width:700px) {
-  .course-bar { flex-wrap: wrap; gap: .4em .8em; padding: .4rem 5vw }
+  .course-bar { gap:.65em; padding:.4rem 4vw; font-size:14px; line-height:1.3 }
 }
 .deck { min-height:100vh; display:grid; grid-template-rows:auto 1fr auto }
 .deck:has(> .deck-timeline) { grid-template-rows:auto auto 1fr auto }
 .deck main { align-self:start; margin-inline:auto; width:min(1240px,100%); padding:1.6vh 5vw 3vh }
 .deck .status {color:var(--muted)}
-.deck aside a {color:inherit}
+.deck main aside:not([hidden]) { margin-top:1em; max-height:28vh; overflow:auto; background:var(--ink); color:#fff; padding:.8em 1em; border-radius:5px; font-size:1rem }
+.deck main aside a { color:inherit }
 .deck-controls { position:sticky; bottom:0; z-index:2; display:block; padding:0; border:0; background:var(--paper); font-size:15px }
 .deck-tools { display:flex; align-items:center; flex-wrap:wrap; gap:.6em; padding:.1rem 4vw .45rem }
 .deck-tools button { font:inherit; border:1px solid var(--line); background:var(--paper); color:var(--blue); border-radius:5px; padding:.35em .65em; cursor:pointer }
@@ -54,17 +75,11 @@ main section .steps span { font-size: 1rem }
 .timeline-markers span { position:absolute; top:50%; transform:translate(-50%,-50%); display:grid; place-items:center; width:17px; height:17px; border:1px solid var(--muted); border-radius:50%; background:var(--paper); color:var(--muted); font:650 11px/1 system-ui,sans-serif }
 .timeline-markers [data-reached] { background:var(--teal); border-color:var(--teal); color:#fff }
 .timeline-markers [data-current] { outline:2px solid var(--paper) }
-.timeline-chapters { display:flex; justify-content:center; flex-wrap:wrap; gap:0 .6em; list-style:none; padding:0 1em .18em; margin:0; font-size:14px; line-height:1.2; text-align:center }
-.timeline-chapters li { margin:0 }
-.timeline-chapters a { display:inline-flex; align-items:baseline; gap:.4em; padding:.28em .4em; color:var(--muted); text-decoration:none }
-.timeline-chapters a:is(:hover,:focus-visible,[aria-current]) { color:var(--teal); text-decoration:underline; text-underline-offset:.18em }
-.timeline-chapters a[aria-current] { background:var(--soft); border-radius:3px }
-.timeline-chapters span { font-weight:650; font-variant-numeric:tabular-nums }
 .slide-track { appearance:none; display:block; width:100%; height:24px; margin:0; padding:0; border:0; cursor:pointer; background:linear-gradient(to right,var(--teal) var(--played),var(--line) var(--played)) center / 100% 5px no-repeat var(--paper) }
 .slide-track::-webkit-slider-runnable-track {height:24px}
 .slide-track::-webkit-slider-thumb {appearance:none;width:12px;height:24px;opacity:0}
 .slide-track::-moz-range-track {height:24px}
 .slide-track::-moz-range-thumb {width:12px;height:24px;opacity:0}
 @media(max-width:700px) { .timeline-markers span { width:8px; height:8px; font-size:0 } }
-@media print { .deck {display:block} .course-bar,.deck-controls,.deck-timeline,.deck aside {display:none!important} .deck main>section[hidden] {display:block!important;break-before:page} }
+@media print { .deck {display:block} .course-bar,.deck-controls,.deck-timeline,.session-menu,.deck aside {display:none!important} .deck main>section[hidden] {display:block!important;break-before:page} }
 

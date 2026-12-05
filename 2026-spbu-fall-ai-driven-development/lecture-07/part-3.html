@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Пара 3 · Индивидуальная работа над Buddy</title>
-<link rel="stylesheet" href="theme.css"><script defer src="deck.js"></script><script defer src="buddy-tasks.js"></script>
+<link rel="stylesheet" href="theme.css?v=3"><script defer src="deck.js?v=3"></script><script defer src="buddy-tasks.js"></script>
 <style>
 .practice { min-width: 0; overflow-wrap: anywhere }
 .practice h2 { margin: .4em 0 .6em }
@@ -16,7 +16,7 @@
 .practice .columns p { margin: .25em 0 }
 .practice .sample { background: var(--soft); padding: .65em 1em; margin: .8em 0 }
 .practice pre { white-space: pre-wrap; overflow-wrap: anywhere }
-.practice :is(details,aside) { margin-top: 1em; border-top: 1px solid var(--line); padding-top: .5em }
+.practice details { margin-top: 1em; border-top: 1px solid var(--line); padding-top: .5em }
 .practice summary { cursor: pointer; color: var(--blue); font-weight: 650 }
 .practice select { display:block; width:min(100%, 42rem); margin:.3em 0 .7em; padding:.25em .4em; font:inherit; color:var(--ink); background:var(--paper); border:1px solid var(--line) }
 .practice #task-meta { color: var(--muted); margin: .4em 0 }
@@ -28,10 +28,10 @@
   .practice #dependency-diagram iframe { min-width: 56rem }
 }
 </style></head>
-<body class="deck" data-session="Пара 3"><main class="practice">
+<body class="deck" data-session="3"><main class="practice">
 <section><h1>Индивидуальная работа над Buddy</h1><p>Пара 3 · Практика</p><p>Запустите исходное приложение и начните разработку одной функции по спецификации. Работу завершите дома.</p><aside>Buddy — настольное приложение для разговорной практики английского: пользователь говорит, Buddy отвечает текстом. На этой паре каждый работает в своём форке.</aside></section>
 
-<section><h2>План третьей пары</h2><ol class="agenda"><li><a href="#3"><span class="num">1</span><b>Подготовить инструменты</b><small>Получить ответ модели в Veai CLI</small></a></li><li><a href="#4"><span class="num">2</span><b>Запустить Buddy</b><small>Собрать форк, подключить Groq и проверить диалог</small></a></li><li><a href="#7"><span class="num">3</span><b>Выбрать задачу</b><small>Прочитать критерии приёмки и учесть зависимости</small></a></li><li><a href="#9"><span class="num">4</span><b>Начать разработку</b><small>Согласовать спецификацию до реализации</small></a></li></ol><aside>Первые два результата обязательны для осмысленной диагностики: без них трудно отличить дефект своей доработки от проблемы окружения.</aside></section>
+<section><h2>План третьей пары</h2><ol class="agenda"></ol><aside>Первые два результата обязательны для осмысленной диагностики: без них трудно отличить дефект своей доработки от проблемы окружения.</aside></section>
 
 <section><h2>Veai CLI: модель должна ответить</h2><ol><li>Установите <a href="https://veai.ru/cli">Veai CLI</a> и зарегистрируйтесь.</li><li>Выберите модель, доступную в пробном режиме. Если пробная квота закончилась, используйте бесплатную модель.</li><li>Отправьте короткий запрос: «Ответь одной строкой: CLI работает».</li></ol><p class="sample"><b>Результат:</b> в терминале появился ответ модели, а не сообщение об ошибке входа или квоты.</p><aside>Если ответ не пришёл, сначала выясните, на каком этапе возникла ошибка: установка, вход или выбор модели. Ключ Groq понадобится приложению Buddy, а не для этого шага.</aside></section>
 
