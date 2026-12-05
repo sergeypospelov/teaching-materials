@@ -4,10 +4,31 @@
   document.querySelector('.section-name').textContent = document.body.dataset.session;
   if (slides.length === 1 && !slides[0].querySelector('aside')) return;
 
-  document.querySelector('.course-bar').insertAdjacentHTML('beforebegin', `<input class="slide-track" type="range" min="1" step="1" aria-label="Перейти к слайду">`);
+  document.querySelector('.course-bar').insertAdjacentHTML('beforebegin', `<nav class="deck-timeline" aria-label="Навигация по слайдам">
+    <div class="timeline-rail"><input class="slide-track" type="range" min="1" step="1" aria-label="Перейти к слайду"><div class="timeline-markers" aria-hidden="true"></div></div>
+    <ol class="timeline-chapters" hidden></ol></nav>`);
   document.body.insertAdjacentHTML('beforeend', `<footer class="deck-controls">
     <div class="deck-tools"><span id="counter" aria-live="polite"></span><button id="notes" type="button">Заметки</button><button id="prev" type="button">Назад</button><button id="next" type="button">Далее</button></div></footer>`);
   const track = document.querySelector('.slide-track'), counter = document.querySelector('#counter');
+  const markers = document.querySelector('.timeline-markers');
+  const chapterList = document.querySelector('.timeline-chapters');
+  const chapters = [...document.querySelectorAll('.agenda a')].map((source, i) => {
+    const start = Number(source.hash.slice(1));
+    const item = document.createElement('li');
+    const link = document.createElement('a');
+    const number = document.createElement('span');
+    number.textContent = i + 1;
+    link.href = source.hash;
+    link.append(number, source.querySelector('b').textContent);
+    item.append(link);
+    chapterList.append(item);
+    const marker = document.createElement('span');
+    marker.style.left = `${100 * (start - 1) / (slides.length - 1)}%`;
+    marker.textContent = i + 1;
+    markers.append(marker);
+    return { start, link, marker };
+  });
+  chapterList.hidden = chapters.length === 0;
   const prev = document.querySelector('#prev'), next = document.querySelector('#next'), notes = document.querySelector('#notes');
   track.max = slides.length;
   let current = -1, showNotes = false;
@@ -23,7 +44,15 @@
     if (number !== current) window.scrollTo(0,0);
     current = number;
     track.value = number;
-    track.style.setProperty('--played', `${100 * number / slides.length}%`);
+    const fraction = slides.length > 1 ? (number - 1) / (slides.length - 1) : 1;
+    track.style.setProperty('--played', number === slides.length ? '100%' : number === 1 ? '0%' : `calc(${100 * fraction}% + ${6 - 12 * fraction}px)`);
+    const active = chapters.findLast(chapter => chapter.start <= number);
+    for (const chapter of chapters) {
+      chapter.marker.toggleAttribute('data-reached', chapter.start <= number);
+      chapter.marker.toggleAttribute('data-current', chapter === active);
+      if (chapter === active) chapter.link.setAttribute('aria-current', 'location');
+      else chapter.link.removeAttribute('aria-current');
+    }
     track.setAttribute('aria-valuetext', `${number} из ${slides.length}: ${title}`);
     counter.textContent = `${number} / ${slides.length}`;
     track.title = `${number}. ${title}`;

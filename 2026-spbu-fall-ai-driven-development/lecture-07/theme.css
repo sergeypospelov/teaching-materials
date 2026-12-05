@@ -28,24 +28,18 @@ main section .steps span { font-size: 1rem }
 .session-list a:hover strong, .session-list a:focus-visible strong { text-decoration: underline }
 .session-list strong { font-size: 1.2rem }
 .session-list small { display: block; color: var(--muted); font-size: .8333rem }
-.agenda { display:grid; grid-template-columns:repeat(var(--agenda-columns,5),minmax(0,1fr)); padding:0; margin:1.6em 0; list-style:none; text-align:center; isolation:isolate }
-.agenda li { position:relative; margin:0 }
-.agenda li:not(:last-child)::after { content:""; position:absolute; top:1.15em; left:50%; width:100%; height:2px; background:var(--line); z-index:-1 }
-.agenda a { display:grid; justify-items:center; gap:.55em; padding:0 .25em; color:var(--blue); text-decoration:none }
+.agenda { padding:0; margin:1em 0; max-width:52rem; list-style:none; border-bottom:1px solid var(--line) }
+.agenda li { margin:0; border-top:1px solid var(--line) }
+.agenda a { display:grid; grid-template-columns:1.5em minmax(0,1fr); align-items:baseline; gap:0 .55em; padding:.35em .15em; color:var(--blue); text-decoration:none }
 .agenda a:hover b,.agenda a:focus-visible b { text-decoration:underline }
-.agenda .num { display:grid; place-items:center; width:2.3em; height:2.3em; border-radius:50%; background:var(--teal); color:white; font-weight:650 }
-.agenda small { display:block; color:var(--muted); max-width:19ch }
+.agenda .num { grid-row:span 2; color:var(--teal); font-variant-numeric:tabular-nums }
+.agenda small { color:var(--muted) }
 :focus-visible { outline: 3px solid #197a91; outline-offset: 3px }
 @media (max-width:700px) {
   .course-bar { flex-wrap: wrap; gap: .4em .8em; padding: .4rem 5vw }
-  .agenda { grid-template-columns:1fr; text-align:left; gap:.65em }
-  .agenda a { grid-template-columns:auto 1fr; justify-items:start; gap:0 .8em }
-  .agenda .num { grid-row:span 2 }
-  .agenda small { max-width:none }
-  .agenda li:not(:last-child)::after { left:1.38em; top:1.6em; width:2px; height:100% }
 }
 .deck { min-height:100vh; display:grid; grid-template-rows:auto 1fr auto }
-.deck:has(> .slide-track) { grid-template-rows:auto auto 1fr auto }
+.deck:has(> .deck-timeline) { grid-template-rows:auto auto 1fr auto }
 .deck main { align-self:start; margin-inline:auto; width:min(1240px,100%); padding:1.6vh 5vw 3vh }
 .deck .status {color:var(--muted)}
 .deck aside a {color:inherit}
@@ -54,10 +48,23 @@ main section .steps span { font-size: 1rem }
 .deck-tools button { font:inherit; border:1px solid var(--line); background:var(--paper); color:var(--blue); border-radius:5px; padding:.35em .65em; cursor:pointer }
 .deck-tools button:disabled {opacity:.45;cursor:default}
 .deck-tools #counter {margin-right:auto; font-variant-numeric:tabular-nums}
-.slide-track { position:sticky; top:0; z-index:3; appearance:none; display:block; width:100%; height:24px; margin:0; padding:0; border:0; cursor:pointer; background:linear-gradient(to right,var(--teal) var(--played),var(--line) var(--played)) center / 100% 5px no-repeat var(--paper) }
+.deck-timeline { position:sticky; top:0; z-index:3; background:var(--paper) }
+.timeline-rail { position:relative }
+.timeline-markers { position:absolute; inset:0 6px; pointer-events:none }
+.timeline-markers span { position:absolute; top:50%; transform:translate(-50%,-50%); display:grid; place-items:center; width:17px; height:17px; border:1px solid var(--muted); border-radius:50%; background:var(--paper); color:var(--muted); font:650 11px/1 system-ui,sans-serif }
+.timeline-markers [data-reached] { background:var(--teal); border-color:var(--teal); color:#fff }
+.timeline-markers [data-current] { outline:2px solid var(--paper) }
+.timeline-chapters { display:flex; justify-content:center; flex-wrap:wrap; gap:0 .6em; list-style:none; padding:0 1em .18em; margin:0; font-size:14px; line-height:1.2; text-align:center }
+.timeline-chapters li { margin:0 }
+.timeline-chapters a { display:inline-flex; align-items:baseline; gap:.4em; padding:.28em .4em; color:var(--muted); text-decoration:none }
+.timeline-chapters a:is(:hover,:focus-visible,[aria-current]) { color:var(--teal); text-decoration:underline; text-underline-offset:.18em }
+.timeline-chapters a[aria-current] { background:var(--soft); border-radius:3px }
+.timeline-chapters span { font-weight:650; font-variant-numeric:tabular-nums }
+.slide-track { appearance:none; display:block; width:100%; height:24px; margin:0; padding:0; border:0; cursor:pointer; background:linear-gradient(to right,var(--teal) var(--played),var(--line) var(--played)) center / 100% 5px no-repeat var(--paper) }
 .slide-track::-webkit-slider-runnable-track {height:24px}
 .slide-track::-webkit-slider-thumb {appearance:none;width:12px;height:24px;opacity:0}
 .slide-track::-moz-range-track {height:24px}
 .slide-track::-moz-range-thumb {width:12px;height:24px;opacity:0}
-@media print { .deck {display:block} .course-bar,.deck-controls,.slide-track,.deck aside {display:none!important} .deck main>section[hidden] {display:block!important;break-before:page} }
+@media(max-width:700px) { .timeline-markers span { width:8px; height:8px; font-size:0 } }
+@media print { .deck {display:block} .course-bar,.deck-controls,.deck-timeline,.deck aside {display:none!important} .deck main>section[hidden] {display:block!important;break-before:page} }
 
