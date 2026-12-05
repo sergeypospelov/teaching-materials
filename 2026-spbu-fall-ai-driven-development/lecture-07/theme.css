@@ -33,6 +33,7 @@ main section .steps span { font-size: 1rem }
   .course-bar { flex-wrap: wrap; gap: .4em .8em; padding: .4rem 5vw }
 }
 .deck { min-height:100vh; display:grid; grid-template-rows:auto 1fr auto }
+.deck:has(> .slide-track) { grid-template-rows:auto auto 1fr auto }
 .deck main { align-self:start; margin-inline:auto; width:min(1240px,100%); padding:1.6vh 5vw 3vh }
 .deck .status {color:var(--muted)}
 .deck aside a {color:inherit}
@@ -41,8 +42,8 @@ main section .steps span { font-size: 1rem }
 .deck-tools button { font:inherit; border:1px solid var(--line); background:var(--paper); color:var(--blue); border-radius:5px; padding:.35em .65em; cursor:pointer }
 .deck-tools button:disabled {opacity:.45;cursor:default}
 .deck-tools #counter {margin-right:auto; font-variant-numeric:tabular-nums}
-.slide-track { appearance:none; display:block; width:100%; height:24px; margin:0; padding:0; border:0; cursor:pointer; background:linear-gradient(to right,var(--teal) var(--played),var(--line) var(--played)) center / 100% 5px no-repeat }
+.slide-track { position:sticky; top:0; z-index:3; appearance:none; display:block; width:100%; height:24px; margin:0; padding:0; border:0; cursor:pointer; background:linear-gradient(to right,var(--teal) var(--played),var(--line) var(--played)) center / 100% 5px no-repeat var(--paper) }
 .slide-track::-webkit-slider-thumb {appearance:none;width:12px;height:12px;border:2px solid var(--paper);border-radius:50%;background:var(--teal)}
 .slide-track::-moz-range-thumb {width:9px;height:9px;border:2px solid var(--paper);border-radius:50%;background:var(--teal)}
-@media print { .deck {display:block} .course-bar,.deck-controls,.deck aside {display:none!important} .deck main>section[hidden] {display:block!important;break-before:page} }
+@media print { .deck {display:block} .course-bar,.deck-controls,.slide-track,.deck aside {display:none!important} .deck main>section[hidden] {display:block!important;break-before:page} }
 

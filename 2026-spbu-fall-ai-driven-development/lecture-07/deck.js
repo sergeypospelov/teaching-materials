@@ -4,9 +4,9 @@
   document.querySelector('.section-name').textContent = document.body.dataset.session;
   if (slides.length === 1 && !slides[0].querySelector('aside')) return;
 
+  document.querySelector('.course-bar').insertAdjacentHTML('beforebegin', `<input class="slide-track" type="range" min="1" step="1" aria-label="Перейти к слайду">`);
   document.body.insertAdjacentHTML('beforeend', `<footer class="deck-controls">
-    <input class="slide-track" type="range" min="1" step="1" aria-label="Перейти к слайду">
-    <div class="deck-tools"><a class="menu-link" href="index.html">← К выбору пары</a><span id="counter" aria-live="polite"></span><button id="notes" type="button">Заметки</button><button id="prev" type="button">Назад</button><button id="next" type="button">Далее</button></div></footer>`);
+    <div class="deck-tools"><span id="counter" aria-live="polite"></span><button id="notes" type="button">Заметки</button><button id="prev" type="button">Назад</button><button id="next" type="button">Далее</button></div></footer>`);
   const track = document.querySelector('.slide-track'), counter = document.querySelector('#counter');
   const prev = document.querySelector('#prev'), next = document.querySelector('#next'), notes = document.querySelector('#notes');
   track.max = slides.length;
