@@ -1,7 +1,7 @@
 :root {
   color-scheme: light;
-  --ink: #172e43; --blue: #174e83; --teal: #086257; --muted: #465e70; --line: #c3d1db; --paper: #fbfcfe;
-  font: clamp(18px,min(2vw,3.55vh),30px)/1.39 system-ui,sans-serif;
+  --ink: #172e43; --blue: #17544f; --teal: #086257; --muted: #496168; --line: #becdcb; --paper: #f8faf8; --soft: #e7f2eb;
+  font: 18px/1.5 system-ui,sans-serif;
   color: var(--ink); background: var(--paper);
 }
 * { box-sizing: border-box }
@@ -10,15 +10,20 @@ body { margin: 0 }
 .course-bar b { margin-right: auto; font-weight: 650 }
 .course-bar a { color: var(--blue); text-underline-offset: .15em; white-space: nowrap }
 .course-bar .section-name { color: var(--muted) }
+footer .menu-link { color: var(--blue); background: var(--soft); border: 1px solid var(--line); border-radius: 5px; padding: .38em .7em; font-weight: 650; text-decoration: none }
+footer .menu-link:hover { text-decoration: underline }
+th { background: var(--soft) }
 .course-page main { width: min(1240px,100%); margin: 0 auto; padding: 1.6vh 5vw 3vh }
-.course-page h1 { font-size: clamp(42px,6.6vw,92px); line-height: 1.09; letter-spacing: -.03em; text-wrap: balance; color: var(--blue); margin: .15em 0 .45em }
+main h1 { font-size: clamp(2rem,6vw,3.8rem); line-height: 1.09; letter-spacing: -.03em; text-wrap: balance; color: var(--blue); margin: .15em 0 .45em }
+main h2 { font-size: clamp(1.7rem,4vw,2.7rem) }
 .course-page p { margin: .62em 0 }
 .course-page .status { color: var(--muted) }
 .session-list { list-style: none; padding: 0; margin: 1em 0; border-top: 1px solid var(--line) }
 .session-list a { display: grid; grid-template-columns: 2.05em 1fr auto; align-items: center; gap: .75em; padding: .55em .2em; border-bottom: 1px solid var(--line); color: var(--blue); text-decoration: none }
 .session-list a:hover strong, .session-list a:focus-visible strong { text-decoration: underline }
 .session-list .num { display: grid; place-items: center; width: 2.05em; height: 2.05em; border-radius: 50%; background: var(--teal); color: white; font-variant-numeric: tabular-nums }
-.session-list small { color: var(--muted); font-size: .73rem }
+.session-list strong { font-size: 1.2rem }
+.session-list small { color: var(--muted); font-size: .83rem }
 :focus-visible { outline: 3px solid #197a91; outline-offset: 3px }
 @media (max-width:700px) {
   .course-bar { flex-wrap: wrap; gap: .4em .8em; padding: .4rem 5vw }
